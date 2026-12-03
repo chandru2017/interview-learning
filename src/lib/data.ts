@@ -1,9 +1,24 @@
-import type { IQuestion, ITopic, ITopicSectionGroup, TopicSection } from '@/types';
+import type { IQuestion, ITopic, ITopicSectionGroup, TopicSection, QuestionPriority } from '@/types';
 
 import { QUESTIONS } from '@/lib/questions';
 import { CONCEPT } from '@/lib/concepts';
 
 export { QUESTIONS, CONCEPT };
+
+const PRIORITY_ORDER: Record<QuestionPriority, number> = {
+    'very high': -1,
+    high: 0,
+    medium: 1,
+    low: 2,
+};
+
+export const sortQuestionsByPriority = (questions: IQuestion[]): IQuestion[] => {
+    return [...questions].sort((a, b) => {
+        const priorityA = a.priority || 'low';
+        const priorityB = b.priority || 'low';
+        return (PRIORITY_ORDER[priorityA] ?? 2) - (PRIORITY_ORDER[priorityB] ?? 2);
+    });
+};
 
 export const TOPICS: ITopic[] = [
     {
@@ -267,7 +282,7 @@ export const getAdjacentQuestionIds = (
     topicId: string,
     questionId: string,
 ): { previousId: string | null; nextId: string | null } => {
-    const questions = getQuestionsByTopic(topicId);
+    const questions = sortQuestionsByPriority(getQuestionsByTopic(topicId));
     const index = questions.findIndex((question) => question.id === questionId);
 
     if (index === -1) {

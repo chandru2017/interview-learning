@@ -451,4 +451,113 @@ export const javascriptQuestionsSet8: IQuestion[] = [
             },
         ],
     }),
+    createQuestion({
+        id: 'js-37',
+        topicId: 'javascript',
+        title: 'What are map, filter, and reduce?',
+        difficulty: 'Advanced',
+        status: 'in-progress',
+        priority: 'medium',
+        keyTopic: 'javascript-fundamentals',
+        simpleExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'These are JavaScript array methods.',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            '**map() –** Transforms every element.',
+                            '**filter() –** Selects elements based on a condition.',
+                            '**reduce() –** Combines elements into a single result.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        thanglishExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Array data handle panna indha three methods romba useful.',
+                            'map() – every item-ai process panni new array return pannum.',
+                            'filter() – condition satisfy panra items mattum new array-la return pannum.',
+                            'reduce() – array items-ai combine panni single result create pannum.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Example-ah products list irundha, map use panni product names edukkalam. Filter use panni expensive products select pannalam. Reduce use panni total price calculate pannalam.',
+                    },
+                ],
+            },
+        ],
+        seniorExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'These methods help us write clean and declarative code without manually managing loops.',
+                            'They are commonly used for API data transformation, filtering lists and calculating totals.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        simpleExample: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'code',
+                        text: `const prices = [100, 200, 300];
+
+                            const updated = prices.map(price => price * 2);
+                            const filtered = prices.filter(price => price > 100);
+                            const total = prices.reduce((sum, price) => sum + price, 0);`,
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['updated = [200, 400, 600]', 'filtered = [200, 300]', 'total = 600'],
+                    },
+                ],
+            },
+        ],
+        realProjectExample: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: `In an application like Archer Review, I can use map() to display a list of courses, filter() to show courses based on a category, and reduce() to calculate totals.`,
+                    },
+                ],
+            },
+        ],
+        interviewAnswer: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Map, filter, and reduce are JavaScript array methods.',
+                            'Map transforms each element and returns a new array.',
+                            'Filter returns a new array containing only elements that match a condition.',
+                            'Reduce processes all elements and returns a single result, such as a total value.',
+                            'I commonly use these methods to transform API data, filter records, and calculate values in React applications.',
+                        ],
+                    },
+                ],
+            },
+        ],
+    }),
 ];

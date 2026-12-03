@@ -231,7 +231,7 @@ export const tenStackQueryQuestionsSet3: IQuestion[] = [
         title: 'What is the difference between isLoading, isFetching, and isError?',
         difficulty: 'Intermediate',
         status: 'in-progress',
-        priority: 'very-high',
+        priority: 'very high',
         keyTopic: 'tanstack-query',
         simpleExplanation: [
             {

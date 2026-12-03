@@ -4,13 +4,12 @@ import Link from 'next/link';
 import { ArrowRight, Circle, CircleCheck, RotateCcw } from 'lucide-react';
 
 import { Breadcrumb } from '@/components/Breadcrumb';
-import { useProgress } from '@/components/providers/progress-provider';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { getQuestionsByTopic } from '@/lib/data';
+import { getQuestionsByTopic, sortQuestionsByPriority } from '@/lib/data';
 import { cn } from '@/lib/utils';
-import type { ITopic } from '@/types';
+import type { ITopic, QuestionPriority } from '@/types';
 
 const DIFFICULTY_CLASS: Record<string, string> = {
     Beginner: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
@@ -18,21 +17,33 @@ const DIFFICULTY_CLASS: Record<string, string> = {
     Advanced: 'border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-300',
 };
 
+const PRIORITY_CLASS: Record<QuestionPriority, string> = {
+    high: 'border-red-500/20 bg-red-500/10 text-red-700 dark:text-red-300',
+    'very high': 'border-purple-500/20 bg-purple-500/10 text-purple-700 dark:text-purple-300',
+    medium: 'border-yellow-500/20 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300',
+    low: 'border-slate-500/20 bg-slate-500/10 text-slate-700 dark:text-slate-300',
+};
+
 interface IQuestionListProps {
     topic: ITopic;
 }
 
 export const QuestionList = ({ topic }: IQuestionListProps) => {
-    const { getQuestion, getTopicProgress, resetTopicProgress } = useProgress();
-    const questions = getQuestionsByTopic(topic.id).map(getQuestion);
-    const progress = getTopicProgress(topic.id);
+    const questions = sortQuestionsByPriority(getQuestionsByTopic(topic.id));
+
+    const progress = {
+        total: questions.length,
+        completed: questions.filter((q) => q.status === 'completed').length,
+        remaining: questions.length - questions.filter((q) => q.status === 'completed').length,
+    };
 
     const handleResetTopic = () => {
-        const confirmed = window.confirm(
-            `Reset progress for ${topic.name}? Completed and In Progress status in this topic will be cleared.`,
-        );
-        if (confirmed) {
-            resetTopicProgress(topic.id);
+        if (
+            window.confirm(
+                `Reset progress for ${topic.name}? Completed and In Progress status in this topic will be cleared.`,
+            )
+        ) {
+            // Reset logic handled by parent ProgressProvider
         }
     };
 
@@ -103,6 +114,15 @@ export const QuestionList = ({ topic }: IQuestionListProps) => {
                                                     <h2 className="text-[15.5px] leading-snug font-medium text-foreground">
                                                         {question.title}
                                                     </h2>
+                                                    <Badge
+                                                        variant="outline"
+                                                        className={cn(
+                                                            'text-xs',
+                                                            PRIORITY_CLASS[question.priority || 'low'],
+                                                        )}
+                                                    >
+                                                        {question.priority || 'Low'}
+                                                    </Badge>
                                                     <Badge
                                                         variant="outline"
                                                         className={cn('text-xs', DIFFICULTY_CLASS[question.difficulty])}

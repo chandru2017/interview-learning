@@ -10,14 +10,21 @@ import { useProgress } from '@/components/providers/progress-provider';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { getAdjacentQuestionIds } from '@/lib/data';
+import { getAdjacentQuestionIds, getQuestionsByTopic, sortQuestionsByPriority } from '@/lib/data';
 import { cn } from '@/lib/utils';
-import type { IQuestion, ITopic } from '@/types';
+import type { IQuestion, ITopic, QuestionPriority } from '@/types';
 
 const DIFFICULTY_CLASS: Record<string, string> = {
     Beginner: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
     Intermediate: 'border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-300',
     Advanced: 'border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-300',
+};
+
+const PRIORITY_CLASS: Record<QuestionPriority, string> = {
+    high: 'border-red-500/20 bg-red-500/10 text-red-700 dark:text-red-300',
+    'very high': 'border-purple-500/20 bg-purple-500/10 text-purple-700 dark:text-purple-300',
+    medium: 'border-yellow-500/20 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300',
+    low: 'border-slate-500/20 bg-slate-500/10 text-slate-700 dark:text-slate-300',
 };
 
 type SectionId =
@@ -98,6 +105,15 @@ export const QuestionDetail = ({ topic, question: baseQuestion }: IQuestionDetai
     const [openSection, setOpenSection] = useState<SectionId | null>(() => getDefaultOpenSection(question));
     const [sectionQuestionId, setSectionQuestionId] = useState(question.id);
 
+    // Get sorted questions for progress tracking
+    const topicQuestions = getQuestionsByTopic(topic.id);
+    const sortedTopicQuestions = sortQuestionsByPriority(topicQuestions);
+    const currentIndex = sortedTopicQuestions.findIndex((q) => q.id === question.id);
+    const currentPosition = currentIndex >= 0 ? currentIndex + 1 : 0;
+    const totalQuestions = sortedTopicQuestions.length;
+    const remainingQuestions = totalQuestions - currentPosition;
+    const completedQuestions = sortedTopicQuestions.filter((q) => q.status === 'completed').length;
+
     if (question.id !== sectionQuestionId) {
         setSectionQuestionId(question.id);
         setOpenSection(getDefaultOpenSection(question));
@@ -136,12 +152,35 @@ export const QuestionDetail = ({ topic, question: baseQuestion }: IQuestionDetai
                 </Button>
             </div>
 
-            <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="min-w-0">
-                    <h1 className="text-[1.75rem] leading-snug font-semibold tracking-tight text-foreground sm:text-3xl">
-                        {question.title}
-                    </h1>
-                    <div className="mt-3 flex flex-wrap gap-2">
+            <header className="sticky -top-8 z-40 mb-8 bg-background/95 backdrop-blur-sm -mx-4">
+                <div className="px-4 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                        <h1 className="text-[1.75rem] leading-snug font-semibold tracking-tight text-foreground sm:text-3xl flex-1 min-w-0 truncate">
+                            {question.title}
+                        </h1>
+                    </div>
+                    <div className="flex items-center gap-4 shrink-0">
+                        <Button
+                            type="button"
+                            className="shrink-0 text-[15px]"
+                            onClick={() => markCompleted(question.id)}
+                            disabled={question.status === 'completed'}
+                            aria-label={
+                                question.status === 'completed'
+                                    ? 'Question already completed'
+                                    : 'Mark question as completed'
+                            }
+                        >
+                            <Check className="size-4" aria-hidden="true" />
+                            {question.status === 'completed' ? 'Completed' : 'Mark as completed'}
+                        </Button>
+                    </div>
+                </div>
+                <div className="px-4 pb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="outline" className={cn('text-xs', PRIORITY_CLASS[question.priority || 'low'])}>
+                            {question.priority || 'Low'}
+                        </Badge>
                         <Badge variant="outline" className={cn('text-xs', DIFFICULTY_CLASS[question.difficulty])}>
                             {question.difficulty}
                         </Badge>
@@ -149,19 +188,16 @@ export const QuestionDetail = ({ topic, question: baseQuestion }: IQuestionDetai
                             {statusLabel}
                         </Badge>
                     </div>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <span className="font-medium text-foreground">{currentPosition}</span>
+                        <span>/</span>
+                        <span>{totalQuestions}</span>
+                        <span className="text-muted-foreground/60">·</span>
+                        <span className="text-emerald-600 dark:text-emerald-400">{completedQuestions} completed</span>
+                        <span className="text-muted-foreground/60">·</span>
+                        <span className="text-amber-600 dark:text-amber-400">{remainingQuestions} remaining</span>
+                    </div>
                 </div>
-                <Button
-                    type="button"
-                    className="shrink-0 text-[15px]"
-                    onClick={() => markCompleted(question.id)}
-                    disabled={question.status === 'completed'}
-                    aria-label={
-                        question.status === 'completed' ? 'Question already completed' : 'Mark question as completed'
-                    }
-                >
-                    <Check className="size-4" aria-hidden="true" />
-                    {question.status === 'completed' ? 'Completed' : 'Mark as completed'}
-                </Button>
             </header>
 
             <div className="flex flex-col gap-5">

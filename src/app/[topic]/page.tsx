@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { ProgressProvider } from '@/components/providers/progress-provider';
 import { QuestionList } from '@/components/QuestionList';
 import { getTopicById, getTopicsWithCounts, TOPICS } from '@/lib/data';
 
@@ -28,7 +29,11 @@ const TopicPage = async ({ params }: ITopicPageProps) => {
         notFound();
     }
 
-    return <QuestionList topic={topic} />;
+    return (
+        <ProgressProvider>
+            <QuestionList topic={topic} />
+        </ProgressProvider>
+    );
 };
 
 export default TopicPage;
