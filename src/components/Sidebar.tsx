@@ -22,7 +22,7 @@ const SidebarNav = ({ onNavigate }: { onNavigate?: () => void }) => {
 
     return (
         <nav aria-label="Topics" className="flex min-h-0 flex-1 flex-col">
-            <ScrollArea className="h-full flex-1 px-2.5 py-3">
+            <ScrollArea className="min-h-0 flex-1 px-2.5 py-3">
                 <div className="flex flex-col gap-5 pb-4">
                     {sections.map((group) => (
                         <div key={group.section}>
@@ -124,14 +124,18 @@ export const Sidebar = () => {
             </aside>
 
             <Sheet open={mobileOpen} onOpenChange={(open) => !open && closeMobile()}>
-                <SheetContent side="left" className="w-[300px] p-0 sm:max-w-[300px]" aria-describedby={undefined}>
+                <SheetContent
+                    side="left"
+                    className="min-h-0 w-[300px] overflow-hidden p-0 sm:max-w-[300px]"
+                    aria-describedby={undefined}
+                >
                     <SheetHeader className="border-b border-border/70 px-4 py-3">
                         <SheetTitle className="text-base">Topics</SheetTitle>
                     </SheetHeader>
                     <div className="border-b border-border/70 p-3">
                         <SearchBar onNavigate={closeMobile} />
                     </div>
-                    <div className="h-[calc(100vh-8rem)]">
+                    <div className="flex min-h-0 flex-1 flex-col">
                         <SidebarNav onNavigate={closeMobile} />
                     </div>
                 </SheetContent>

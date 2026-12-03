@@ -8,6 +8,7 @@ export const javascriptQuestionsSet2: IQuestion[] = [
         topicId: 'javascript',
         title: 'Explain lexical scope.',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -236,6 +237,7 @@ export const javascriptQuestionsSet2: IQuestion[] = [
         topicId: 'javascript',
         title: 'How does `this` work in JavaScript?',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'completed',
         simpleExplanation: [
             {

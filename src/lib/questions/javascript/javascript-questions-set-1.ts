@@ -8,6 +8,7 @@ export const javascriptQuestionsSet1: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is the difference between var, let, and const?',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'completed',
         simpleExplanation: [
             {
@@ -222,6 +223,7 @@ export const javascriptQuestionsSet1: IQuestion[] = [
         topicId: 'javascript',
         title: 'Explain JavaScript execution context.',
         difficulty: 'Advanced',
+        priority: 'medium',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -422,6 +424,7 @@ export const javascriptQuestionsSet1: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is the scope chain?',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -627,6 +630,7 @@ export const javascriptQuestionsSet1: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is hoisting?',
         difficulty: 'Advanced',
+        priority: 'high',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -842,6 +846,7 @@ export const javascriptQuestionsSet1: IQuestion[] = [
         topicId: 'javascript',
         title: 'What are closures? Give a real-world example.',
         difficulty: 'Advanced',
+        priority: 'high',
         status: 'in-progress',
         simpleExplanation: [
             {

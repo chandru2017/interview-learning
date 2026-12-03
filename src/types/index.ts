@@ -6,6 +6,8 @@ export type QuestionStatus = 'not-started' | 'in-progress' | 'completed';
 
 export type ViewType = 'question' | 'concept';
 
+export type QuestionPriority = 'low' | 'medium' | 'high' | 'very high';
+
 export interface IMarkdown {
     title: string;
     description: string;
@@ -66,7 +68,7 @@ export interface IQuestion {
     title: string;
     difficulty: QuestionDifficulty;
     status: QuestionStatus;
-    priority?: string;
+    priority?: QuestionPriority;
     keyTopic?: string;
     viewType?: ViewType;
     simpleExplanation: AnswerContent;
