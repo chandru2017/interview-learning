@@ -219,7 +219,6 @@ export const nextQuestionsSet2: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-7',
         topicId: 'nextjs',
@@ -439,14 +438,13 @@ export const nextQuestionsSet2: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-8',
         topicId: 'nextjs',
         title: 'What are Server Components?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -658,14 +656,13 @@ export const nextQuestionsSet2: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-9',
         topicId: 'nextjs',
         title: 'What are Client Components?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -873,7 +870,6 @@ export const nextQuestionsSet2: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-10',
         topicId: 'nextjs',

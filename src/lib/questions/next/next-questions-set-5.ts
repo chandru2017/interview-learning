@@ -9,7 +9,7 @@ export const nextQuestionsSet5: IQuestion[] = [
         title: 'How do you implement SEO in Next.js?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -218,7 +218,6 @@ export const nextQuestionsSet5: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-22',
         topicId: 'nextjs',
@@ -445,14 +444,13 @@ export const nextQuestionsSet5: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-23',
         topicId: 'nextjs',
         title: 'How do you optimize images?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -672,14 +670,13 @@ export const nextQuestionsSet5: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-24',
         topicId: 'nextjs',
         title: 'How would you improve Core Web Vitals in Next.js?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -897,7 +894,6 @@ export const nextQuestionsSet5: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-25',
         topicId: 'nextjs',

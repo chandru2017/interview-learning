@@ -9,7 +9,7 @@ export const reactQuestionsSet9: IQuestion[] = [
         title: 'How would you handle global state in a large application?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -205,7 +205,6 @@ export const reactQuestionsSet9: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-42',
         topicId: 'react',
@@ -405,14 +404,13 @@ export const reactQuestionsSet9: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-43',
         topicId: 'react',
         title: 'How would you implement optimistic updates?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -596,14 +594,13 @@ export const reactQuestionsSet9: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-44',
         topicId: 'react',
         title: 'How would you handle error states consistently across an application?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -806,14 +803,13 @@ export const reactQuestionsSet9: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-45',
         topicId: 'react',
         title: 'How would you design a reusable form system?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

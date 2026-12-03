@@ -225,14 +225,13 @@ export const reactQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-17',
         topicId: 'react',
         title: 'useEffect vs useLayoutEffect.',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -414,14 +413,13 @@ export const reactQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-18',
         topicId: 'react',
         title: 'What is useRef used for?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -612,14 +610,13 @@ export const reactQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-19',
         topicId: 'react',
         title: 'useMemo vs useCallback.',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -809,14 +806,13 @@ export const reactQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-20',
         topicId: 'react',
         title: 'What is React.memo()?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

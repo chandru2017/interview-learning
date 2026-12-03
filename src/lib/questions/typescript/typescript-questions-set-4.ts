@@ -141,7 +141,6 @@ export const typescriptQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-17',
         topicId: 'typescript',
@@ -289,7 +288,6 @@ export const typescriptQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-18',
         topicId: 'typescript',
@@ -458,7 +456,6 @@ export const typescriptQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-19',
         topicId: 'typescript',
@@ -609,7 +606,6 @@ export const typescriptQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-20',
         topicId: 'typescript',
@@ -772,6 +768,106 @@ export const typescriptQuestionsSet4: IQuestion[] = [
                             'Leaf modules',
                             'ts-migrate',
                             'Type coverage',
+                        ],
+                    },
+                ],
+            },
+        ],
+    }),
+    createQuestion({
+        id: 'ts-21',
+        topicId: 'typescript',
+        title: 'How do you define Props in React using TypeScript?',
+        difficulty: 'Beginner',
+        status: 'in-progress',
+        priority: 'high',
+        keyTopic: 'typescript',
+        simpleExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: ['We define the expected data types of component props using `type` or `interface`.'],
+                    },
+                ],
+            },
+        ],
+        thanglishExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'React component-ku parent component-lendhu data pass pannumbodhu, andha props enna type data accept pannum nu define pannuvom.',
+                            'Idhunaala wrong type pass panna development time-la error identify panna mudiyum.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        seniorExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Props types define the component contract.',
+                            'They improve autocomplete and developer experience.',
+                            'They prevent invalid prop values.',
+                            'Optional props can be marked using ?.',
+                            'Event handlers and children can also be typed.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        simpleExample: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'code',
+                        text: `interface ButtonProps {
+                            label: string;
+                            disabled?: boolean;
+                            }
+
+                            const Button = ({ label, disabled }: ButtonProps) => {
+                            return <button disabled={disabled}>{label}</button>;
+                            };`,
+                    },
+                ],
+            },
+        ],
+        realProjectExample: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'In Archer Review, I can define reusable component props for buttons, course cards, modals, and form components.',
+                            'This ensures consistent usage across the application.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'In React with TypeScript, I define component props using `type` or `interface`.',
+                            'This helps specify the expected data types and required or optional properties.',
+                            'It improves type safety, autocomplete, and maintainability.',
+                            'I use typed props for reusable components like buttons, cards, forms, and modals.',
+                            'This ensures components are used consistently across the application.',
                         ],
                     },
                 ],

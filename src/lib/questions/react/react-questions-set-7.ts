@@ -9,7 +9,7 @@ export const reactQuestionsSet7: IQuestion[] = [
         title: 'Context API vs Redux.',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -199,14 +199,13 @@ export const reactQuestionsSet7: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-32',
         topicId: 'react',
         title: 'Redux vs Zustand.',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -386,14 +385,13 @@ export const reactQuestionsSet7: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-33',
         topicId: 'react',
         title: 'Redux vs React Query.',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -568,7 +566,6 @@ export const reactQuestionsSet7: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-34',
         topicId: 'react',
@@ -758,14 +755,13 @@ export const reactQuestionsSet7: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-35',
         topicId: 'react',
         title: 'How would you prevent unnecessary re-renders?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

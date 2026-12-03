@@ -9,7 +9,7 @@ export const reactQuestionsSet1: IQuestion[] = [
         title: 'Why did you choose React?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -267,14 +267,13 @@ function Counter() {
             },
         ],
     }),
-
     createQuestion({
         id: 're-2',
         topicId: 'react',
         title: 'What problem does React solve?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -457,14 +456,13 @@ function UserComponent() {
             },
         ],
     }),
-
     createQuestion({
         id: 're-3',
         topicId: 'react',
         title: 'What is the Virtual DOM?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -666,14 +664,13 @@ function UserComponent() {
             },
         ],
     }),
-
     createQuestion({
         id: 're-4',
         topicId: 'react',
         title: 'How does React reconciliation work?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -884,14 +881,13 @@ function UserComponent() {
             },
         ],
     }),
-
     createQuestion({
         id: 're-5',
         topicId: 'react',
         title: 'What is React Fiber?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

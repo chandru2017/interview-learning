@@ -9,7 +9,7 @@ export const nextQuestionsSet1: IQuestion[] = [
         title: 'Why use Next.js instead of React alone?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -211,14 +211,13 @@ export const nextQuestionsSet1: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-2',
         topicId: 'nextjs',
         title: 'SSR vs CSR vs SSG vs ISR.',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -445,14 +444,13 @@ export const nextQuestionsSet1: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-3',
         topicId: 'nextjs',
         title: 'When would you choose SSR?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -649,14 +647,13 @@ export const nextQuestionsSet1: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-4',
         topicId: 'nextjs',
         title: 'When would you choose SSG?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -857,14 +854,13 @@ export const nextQuestionsSet1: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-5',
         topicId: 'nextjs',
         title: 'What is ISR?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

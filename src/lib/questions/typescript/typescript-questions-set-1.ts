@@ -9,7 +9,7 @@ export const typescriptQuestionsSet1: IQuestion[] = [
         title: 'Why use TypeScript instead of JavaScript?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -149,10 +149,9 @@ export const typescriptQuestionsSet1: IQuestion[] = [
                     {
                         type: 'bullets',
                         items: [
-                            'TypeScript na JavaScript oda superset, adhavadhu valid JavaScript code ellam valid TypeScript dhaan. Adhula static types add pannalam. Code run aagradhukku munnadi, TypeScript compiler types check pannitu, JavaScript ah convert pannum.',
-                            'Main reason: errors ah runtime la illa, development time la dhaan catch pannalam. Example: number expect panra function ku string pass panna, code run panna munnadiye error kaattum. JavaScript la idhu runtime la dhaan theriyum.',
-                            'Other benefits: better autocomplete and IntelliSense, safe refactoring, code self-documenting ah irukkum, and large team la work panna easy. Interfaces, enums, generics maari features um irukku.',
-                            'Trade-offs: extra setup and build step venum, learning curve irukku, and types ezhudha extra time aagum. Small projects or quick prototypes ku JavaScript podhum. Large and long-term projects ku TypeScript better.',
+                            'TypeScript-na JavaScript-ku mela additional type system add pannura language.',
+                            'JavaScript-la variable-ku different types of values assign pannalaam. Aana TypeScript-la variable enna type data accept pannum nu define pannalaam.',
+                            'Idhunaala coding time-la errors identify panna mudiyum. Code maintain panna easy-ah irukkum.',
                         ],
                     },
                 ],
@@ -448,14 +447,13 @@ export const typescriptQuestionsSet1: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-2',
         topicId: 'typescript',
         title: 'Interface vs type — when would you use each?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -583,15 +581,46 @@ export const typescriptQuestionsSet1: IQuestion[] = [
                 ],
             },
         ],
+        thanglishExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            '`interface` and `type` rendu perum object structure define panna use pannalaam.',
+                            '`interface` mainly object structure define panna useful-ah irukkum. `interface`-ku `extends` use panni another interface extend pannalaam.',
+                            '`type`-la object types mattum illaama union, intersection, primitive aliases and other types-um define pannalaam.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer1: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Both `type` and `interface` are used to define types in TypeScript.',
+                            '`interface` is commonly used to define object structures and supports extension using extends.',
+                            '`type` is more flexible because it supports `unions, intersections, primitive aliases`, and other type combinations.',
+                            'Both can define object structures.',
+                            'I choose between them based on the requirement and project coding conventions.',
+                        ],
+                    },
+                ],
+            },
+        ],
     }),
-
     createQuestion({
         id: 'ts-3',
         topicId: 'typescript',
         title: 'What are generics?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -725,8 +754,22 @@ export const typescriptQuestionsSet1: IQuestion[] = [
                 ],
             },
         ],
+        thanglishExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Generics-na same function or component different data types-ku work aagura maadhiri create pannuradhu.',
+                            'Oru function string-ku mattum work aaganum, number-ku mattum work aaganum nu separate-ah create panna thevai illa.',
+                            'Generic use pannina same function different types accept pannum. Aana type safety maintain aagum.',
+                        ],
+                    },
+                ],
+            },
+        ],
     }),
-
     createQuestion({
         id: 'ts-4',
         topicId: 'typescript',
@@ -863,14 +906,13 @@ export const typescriptQuestionsSet1: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-5',
         topicId: 'typescript',
         title: 'What are utility types?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -994,6 +1036,20 @@ export const typescriptQuestionsSet1: IQuestion[] = [
                     {
                         type: 'keywords',
                         items: ['Utility types', 'Partial', 'Pick', 'Omit', 'Record', 'ReturnType', 'Awaited'],
+                    },
+                ],
+            },
+        ],
+        thanglishExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Already define pannirukkura interface or type-ai modify panni reuse panna Utility Types use pannuvom.',
+                            'Example: Oru `User` interface irukku. Adhula irukkura ellaa properties-um optional-ah venumna `Partial<User>` use pannalaam.',
+                        ],
                     },
                 ],
             },

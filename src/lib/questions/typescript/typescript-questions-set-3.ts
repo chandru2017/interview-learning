@@ -147,7 +147,6 @@ export const typescriptQuestionsSet3: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-12',
         topicId: 'typescript',
@@ -284,7 +283,6 @@ export const typescriptQuestionsSet3: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-13',
         topicId: 'typescript',
@@ -422,7 +420,6 @@ export const typescriptQuestionsSet3: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-14',
         topicId: 'typescript',
@@ -560,7 +557,6 @@ export const typescriptQuestionsSet3: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-15',
         topicId: 'typescript',

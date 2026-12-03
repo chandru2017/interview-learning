@@ -219,7 +219,6 @@ export const nextQuestionsSet3: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-12',
         topicId: 'nextjs',
@@ -433,7 +432,6 @@ export const nextQuestionsSet3: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-13',
         topicId: 'nextjs',
@@ -654,14 +652,13 @@ export const nextQuestionsSet3: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-14',
         topicId: 'nextjs',
         title: 'Explain Next.js caching.',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -894,14 +891,13 @@ export const nextQuestionsSet3: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-15',
         topicId: 'nextjs',
         title: 'How does revalidation work?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

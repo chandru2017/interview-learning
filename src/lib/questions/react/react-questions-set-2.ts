@@ -9,7 +9,7 @@ export const reactQuestionsSet2: IQuestion[] = [
         title: 'What causes a React component to re-render?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -216,14 +216,13 @@ export const reactQuestionsSet2: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-7',
         topicId: 'react',
         title: 'What is the difference between state and props?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -440,14 +439,13 @@ export const reactQuestionsSet2: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-8',
         topicId: 'react',
         title: 'Why are keys important in React?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -631,14 +629,13 @@ export const reactQuestionsSet2: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-9',
         topicId: 'react',
         title: 'Why should you avoid using array indexes as keys?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -831,14 +828,13 @@ export const reactQuestionsSet2: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-10',
         topicId: 'react',
         title: 'What are controlled and uncontrolled components?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

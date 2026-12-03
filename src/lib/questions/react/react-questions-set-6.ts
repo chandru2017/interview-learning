@@ -9,7 +9,7 @@ export const reactQuestionsSet6: IQuestion[] = [
         title: 'What is Suspense?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -199,14 +199,13 @@ export const reactQuestionsSet6: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-27',
         topicId: 'react',
         title: 'What are Error Boundaries?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -394,14 +393,13 @@ export const reactQuestionsSet6: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-28',
         topicId: 'react',
         title: 'What are custom hooks?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -605,14 +603,13 @@ export const reactQuestionsSet6: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-29',
         topicId: 'react',
         title: 'What are Higher-Order Components?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -798,14 +795,13 @@ export const reactQuestionsSet6: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-30',
         topicId: 'react',
         title: 'What are Render Props?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

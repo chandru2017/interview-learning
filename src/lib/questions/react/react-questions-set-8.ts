@@ -190,14 +190,13 @@ export const reactQuestionsSet8: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-37',
         topicId: 'react',
         title: 'How would you optimize a React application with 500+ components?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -391,14 +390,13 @@ export const reactQuestionsSet8: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-38',
         topicId: 'react',
         title: 'How would you handle a component that has become 1,000+ lines?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -604,14 +602,13 @@ export const reactQuestionsSet8: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-39',
         topicId: 'react',
         title: 'How would you structure a large React application?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -813,14 +810,13 @@ export const reactQuestionsSet8: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-40',
         topicId: 'react',
         title: 'How would you design reusable components for multiple teams?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

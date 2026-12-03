@@ -9,7 +9,7 @@ export const reactQuestionsSet3: IQuestion[] = [
         title: 'What are React Hooks?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -203,14 +203,13 @@ export const reactQuestionsSet3: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-12',
         topicId: 'react',
         title: 'What are the Rules of Hooks?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -413,14 +412,13 @@ export const reactQuestionsSet3: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-13',
         topicId: 'react',
         title: 'Explain useState.',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -618,14 +616,13 @@ setCount((previousCount) => previousCount + 1);`,
             },
         ],
     }),
-
     createQuestion({
         id: 're-14',
         topicId: 'react',
         title: 'Explain useEffect in detail.',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -815,14 +812,13 @@ setCount((previousCount) => previousCount + 1);`,
             },
         ],
     }),
-
     createQuestion({
         id: 're-15',
         topicId: 'react',
         title: 'What is the dependency array in useEffect?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

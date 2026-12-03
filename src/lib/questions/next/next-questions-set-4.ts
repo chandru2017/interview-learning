@@ -218,14 +218,13 @@ export const nextQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-17',
         topicId: 'nextjs',
         title: 'What is Next.js Middleware?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -431,14 +430,13 @@ export const nextQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-18',
         topicId: 'nextjs',
         title: 'How would you implement authentication in Next.js?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -665,7 +663,6 @@ export const nextQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-19',
         topicId: 'nextjs',
@@ -880,14 +877,13 @@ export const nextQuestionsSet4: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'nx-20',
         topicId: 'nextjs',
         title: 'How would you optimize a large Next.js application?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

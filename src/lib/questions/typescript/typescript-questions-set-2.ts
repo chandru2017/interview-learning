@@ -9,7 +9,7 @@ export const typescriptQuestionsSet2: IQuestion[] = [
         title: 'Explain Partial, Required, Pick, Omit, and Record.',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -139,14 +139,13 @@ export const typescriptQuestionsSet2: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-7',
         topicId: 'typescript',
         title: 'What is the difference between any, unknown, and never?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -281,15 +280,30 @@ export const typescriptQuestionsSet2: IQuestion[] = [
                 ],
             },
         ],
+        thanglishExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            '`any` use pannina TypeScript type checking almost disable aagidum.',
+                            '`unknown`-la `any` type value assign pannalaam. Aana adha use panna munnaadi type check pannanum.',
+                            '`never`-la oru value irukka mudiyathu. Adhu impossible state ah represent pannum.',
+                            'Adhanaala `unknown` safer option.',
+                        ],
+                    },
+                ],
+            },
+        ],
     }),
-
     createQuestion({
         id: 'ts-8',
         topicId: 'typescript',
         title: 'What are union and intersection types?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -418,7 +432,6 @@ export const typescriptQuestionsSet2: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-9',
         topicId: 'typescript',
@@ -559,14 +572,13 @@ export const typescriptQuestionsSet2: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 'ts-10',
         topicId: 'typescript',
         title: 'What are type guards?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',

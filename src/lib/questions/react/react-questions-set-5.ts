@@ -202,7 +202,6 @@ export const reactQuestionsSet5: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-22',
         topicId: 'react',
@@ -393,14 +392,13 @@ export const reactQuestionsSet5: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-23',
         topicId: 'react',
         title: 'Explain React rendering lifecycle.',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'high',
         simpleExplanation: [
             {
                 label: '',
@@ -597,14 +595,13 @@ export const reactQuestionsSet5: IQuestion[] = [
             },
         ],
     }),
-
     createQuestion({
         id: 're-24',
         topicId: 'react',
         title: 'What is batching in React?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'low',
         simpleExplanation: [
             {
                 label: '',
@@ -796,14 +793,13 @@ setName('Alice');
             },
         ],
     }),
-
     createQuestion({
         id: 're-25',
         topicId: 'react',
         title: 'What is concurrent rendering?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'medium',
+        priority: 'low',
         simpleExplanation: [
             {
                 label: '',
