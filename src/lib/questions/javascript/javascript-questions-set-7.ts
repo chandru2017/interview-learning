@@ -8,6 +8,7 @@ export const javascriptQuestionsSet7: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is immutability and why is it important in React?',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -442,6 +443,7 @@ export const javascriptQuestionsSet7: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is the difference between synchronous and asynchronous JavaScript?',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -566,6 +568,7 @@ export const javascriptQuestionsSet7: IQuestion[] = [
         topicId: 'javascript',
         title: 'How would you optimize JavaScript execution in a large application?',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -1079,6 +1082,7 @@ export const javascriptQuestionsSet7: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is the difference between ==, ===, null and undefined?',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -1410,6 +1414,7 @@ export const javascriptQuestionsSet7: IQuestion[] = [
         topicId: 'javascript',
         title: 'what is the difference between spread operator and rest operator?',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'in-progress',
         interviewAnswer1: [
             {

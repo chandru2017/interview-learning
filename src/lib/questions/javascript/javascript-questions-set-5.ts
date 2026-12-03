@@ -8,6 +8,7 @@ export const javascriptQuestionsSet5: IQuestion[] = [
         topicId: 'javascript',
         title: 'Implement throttle from scratch.',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -139,6 +140,7 @@ export const javascriptQuestionsSet5: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is shallow copy vs deep copy?',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -464,6 +466,7 @@ export const javascriptQuestionsSet5: IQuestion[] = [
         topicId: 'javascript',
         title: 'How would you clone a complex JavaScript object?',
         difficulty: 'Intermediate',
+        priority: 'low',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -823,6 +826,7 @@ export const javascriptQuestionsSet5: IQuestion[] = [
         topicId: 'javascript',
         title: 'What causes memory leaks in JavaScript?',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -1255,6 +1259,7 @@ export const javascriptQuestionsSet5: IQuestion[] = [
         topicId: 'javascript',
         title: 'How does garbage collection work?',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'in-progress',
         simpleExplanation: [
             {

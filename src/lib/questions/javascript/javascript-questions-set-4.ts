@@ -8,6 +8,7 @@ export const javascriptQuestionsSet4: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is event delegation?',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'completed',
         simpleExplanation: [
             {
@@ -306,6 +307,7 @@ export const javascriptQuestionsSet4: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is event bubbling and capturing?',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'completed',
         simpleExplanation: [
             {
@@ -613,6 +615,7 @@ export const javascriptQuestionsSet4: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is debouncing?',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'completed',
         simpleExplanation: [
             {
@@ -924,6 +927,7 @@ export const javascriptQuestionsSet4: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is throttling?',
         difficulty: 'Intermediate',
+        priority: 'low',
         status: 'completed',
         simpleExplanation: [
             {
@@ -1224,6 +1228,7 @@ export const javascriptQuestionsSet4: IQuestion[] = [
         topicId: 'javascript',
         title: 'Implement debounce from scratch.',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'completed',
         simpleExplanation: [
             {

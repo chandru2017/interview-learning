@@ -473,6 +473,7 @@ export const javascriptQuestionsSet2: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is the difference between regular functions and arrow functions?',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'completed',
         simpleExplanation: [
             {
@@ -755,6 +756,7 @@ export const javascriptQuestionsSet2: IQuestion[] = [
         topicId: 'javascript',
         title: 'Explain call(), apply(), and bind().',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'completed',
         simpleExplanation: [
             {
@@ -1035,6 +1037,7 @@ export const javascriptQuestionsSet2: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is prototypal inheritance?',
         difficulty: 'Intermediate',
+        priority: 'low',
         status: 'in-progress',
         simpleExplanation: [
             {

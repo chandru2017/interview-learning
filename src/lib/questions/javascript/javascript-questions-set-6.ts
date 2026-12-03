@@ -8,6 +8,7 @@ export const javascriptQuestionsSet6: IQuestion[] = [
         topicId: 'javascript',
         title: 'What are WeakMap and WeakSet?',
         difficulty: 'Intermediate',
+        priority: 'medium',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -439,6 +440,7 @@ export const javascriptQuestionsSet6: IQuestion[] = [
         topicId: 'javascript',
         title: 'What are generators?',
         difficulty: 'Intermediate',
+        priority: 'low',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -894,6 +896,7 @@ export const javascriptQuestionsSet6: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is currying?',
         difficulty: 'Intermediate',
+        priority: 'low',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -1266,6 +1269,7 @@ export const javascriptQuestionsSet6: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is function composition?',
         difficulty: 'Intermediate',
+        priority: 'low',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -1639,6 +1643,7 @@ export const javascriptQuestionsSet6: IQuestion[] = [
         topicId: 'javascript',
         title: 'What are pure functions?',
         difficulty: 'Intermediate',
+        priority: 'low',
         status: 'in-progress',
         simpleExplanation: [
             {

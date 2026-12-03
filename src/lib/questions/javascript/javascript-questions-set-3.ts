@@ -8,6 +8,7 @@ export const javascriptQuestionsSet3: IQuestion[] = [
         topicId: 'javascript',
         title: 'Explain the JavaScript Event Loop.',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -345,6 +346,7 @@ export const javascriptQuestionsSet3: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is the difference between the Call Stack, Task Queue, and Microtask Queue?',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -629,6 +631,7 @@ export const javascriptQuestionsSet3: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is the execution order of `Promise`, `setTimeout`, and synchronous code?',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -753,6 +756,7 @@ export const javascriptQuestionsSet3: IQuestion[] = [
         topicId: 'javascript',
         title: 'Explain Promises and async/await',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'in-progress',
         simpleExplanation: [
             {
@@ -1110,6 +1114,7 @@ export const javascriptQuestionsSet3: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is the difference between `Promise.all()`, `Promise.allSettled()`, `Promise.race()`, and `Promise.any()`?',
         difficulty: 'Intermediate',
+        priority: 'high',
         status: 'in-progress',
         simpleExplanation: [
             {
