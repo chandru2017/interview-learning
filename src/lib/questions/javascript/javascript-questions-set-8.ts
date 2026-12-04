@@ -560,4 +560,526 @@ export const javascriptQuestionsSet8: IQuestion[] = [
             },
         ],
     }),
+    createQuestion({
+        id: 'js-38',
+        topicId: 'javascript',
+        title: 'What are the different data types in JavaScript?',
+        difficulty: 'Advanced',
+        status: 'in-progress',
+        priority: 'low',
+        keyTopic: 'javascript-fundamentals',
+        thanglishExplanation: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**What – Data Types na enna?**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'JavaScript-la data types na variable-la enna type of value store pannirukkom nu identify panna use aagum.',
+                            'JavaScript-la total 8 main data types irukku.',
+                            'Idhu rendu categories-ah divide pannuvom:',
+                        ],
+                    },
+                    {
+                        type: 'sub-items',
+                        items: ['**1. Primitive Data Types.**', '**2. Non-Primitive Data Types.**'],
+                    },
+                ],
+            },
+            {
+                label: '2',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**Primitive Data Types**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Primitive data types total 7.'],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**1. String**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Text values store panna use pannuvom.'],
+                    },
+                    {
+                        type: 'code',
+                        text: `let name = 'Chandra';`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**2. Number**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Integer and decimal values store panna use pannuvom.'],
+                    },
+                    {
+                        type: 'code',
+                        text: `let age = 35;
+        let price = 99.50;`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**3. Boolean**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['`true` or `false` values store pannum.'],
+                    },
+                    {
+                        type: 'code',
+                        text: `let isActive = true;`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**4. Undefined**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Variable declare panniruppom, aana value assign pannirukka maattom.'],
+                    },
+                    {
+                        type: 'code',
+                        text: `let city;
+        console.log(city); // undefined`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**5. Null**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Intentionally empty value represent panna use pannuvom.'],
+                    },
+                    {
+                        type: 'code',
+                        text: `let user = null;`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**6. BigInt**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Very large integer values store panna use pannuvom.'],
+                    },
+                    {
+                        type: 'code',
+                        text: `let bigNumber = 12345678901234567890n;`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**7. Symbol**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Unique identifiers create panna use pannuvom.'],
+                    },
+                    {
+                        type: 'code',
+                        text: `let id = Symbol('id');`,
+                    },
+                ],
+            },
+            {
+                label: '3',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**Non-Primitive Data Types**',
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**1. Object**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Multiple key-value pairs store panna use pannuvom.'],
+                    },
+                    {
+                        type: 'code',
+                        text: `const user = {
+        name: 'Chandra',
+        age: 35
+        };`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**2. Array**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Multiple values ordered collection-ah store panna use pannuvom.'],
+                    },
+                    {
+                        type: 'code',
+                        text: `const skills = ['React', 'JavaScript', 'Next.js'];`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**3. Function**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Reusable block of code create panna use pannuvom.'],
+                    },
+                    {
+                        type: 'code',
+                        text: `const greet = () => {
+        return 'Hello';
+        };`,
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Important: Array and Function are also objects in JavaScript. Technically, JavaScript-la 7 primitive types and 1 non-primitive type (Object) dhaan irukku. Array and Function are object subtypes.',
+                        ],
+                    },
+                ],
+            },
+            {
+                label: '4',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**Primitive vs Non-Primitive**',
+                    },
+                    {
+                        type: 'table',
+                        content: {
+                            title: 'Primitive vs Non-Primitive',
+                            toolA: 'Aspect',
+                            toolB: 'Primitive',
+                            toolC: 'Non-Primitive',
+                            comparison: [
+                                {
+                                    toolA: 'Values stored',
+                                    toolB: 'Stores single values',
+                                    toolC: 'Stores collections or complex values',
+                                },
+                                {
+                                    toolA: 'Mutability',
+                                    toolB: 'Immutable values',
+                                    toolC: 'Objects can be modified',
+                                },
+                                {
+                                    toolA: 'Copying',
+                                    toolB: 'Copied by value',
+                                    toolC: 'References are copied',
+                                },
+                                {
+                                    toolA: 'Comparison',
+                                    toolB: 'Compared by value',
+                                    toolC: 'Objects compared by reference',
+                                },
+                                {
+                                    toolA: 'Examples',
+                                    toolB: 'String, Number, Boolean etc.',
+                                    toolC: 'Object, Array, Function',
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**Small Example:**',
+                    },
+                    {
+                        type: 'code',
+                        text: `// Primitive
+        let a = 10;
+        let b = a;
+
+        b = 20;
+
+        console.log(a); // 10
+
+        // Non-Primitive
+        const user1 = { name: 'John' };
+        const user2 = user1;
+
+        user2.name = 'David';
+
+        console.log(user1.name); // David`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**Explanation:**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Primitive-la `b`-ku separate value copy aagum.',
+                            'Object-la `user2` and `user1` same object reference-ah point pannum.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'JavaScript has two main categories of data types: Primitive and Non-Primitive.',
+                            'Primitive data types include String, Number, Boolean, Undefined, Null, BigInt, and Symbol.',
+                            'Non-Primitive data types include Object, Array, and Function.',
+                            'Primitive values are copied by value, whereas objects are assigned and compared using references.',
+                            'We use these data types to store and manage different kinds of information in our applications.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer1: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'JavaScript-la two main categories of data types irukku: Primitive and Non-Primitive.',
+                            'Primitive data types-la String, Number, Boolean, Undefined, Null, BigInt, and Symbol irukku.',
+                            'Non-Primitive data types-la Object, Array, and Function irukku.',
+                            'Primitive values copy by value aagum. Objects references moolama assign and compare aagum.',
+                            'Application-la different types of information store and manage panna indha data types use pannuvom.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        realProjectExample: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**Real-world Example – Archer Review**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Namma student portal-la different data types use pannuvom:'],
+                    },
+                    {
+                        type: 'code',
+                        text: `const student = {
+        name: 'John',                    // String
+        age: 25,                         // Number
+        isEnrolled: true,                // Boolean
+        email: null,                     // Null
+        phone: undefined,                // Undefined
+        courses: ['NCLEX', 'PN'],        // Array
+        profile: { city: 'Texas' }       // Object
+        };`,
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Student name-ku String.',
+                            'Age-ku Number.',
+                            'Enrollment status-ku Boolean.',
+                            'Course list-ku Array.',
+                            'Student details-ku Object.',
+                        ],
+                    },
+                ],
+            },
+        ],
+    }),
+    createQuestion({
+        id: 'js-39',
+        topicId: 'javascript',
+        title: 'Difference between nullish coalescing (??) and logical OR (||).',
+        difficulty: 'Advanced',
+        status: 'in-progress',
+        priority: 'low',
+        keyTopic: 'javascript-fundamentals',
+        thanglishExplanation: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**What – Concept enna?**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Rendum JavaScript-la default value provide panna use pannuvom.',
+                            'Aana rendu perukkum oru important difference irukku.',
+                        ],
+                    },
+                    {
+                        type: 'sub-items',
+                        items: [
+                            '**||** – Left side value falsy-ah irundha right side value return pannum.',
+                            '**??** – Left side value null or undefined ah irundha mattum right side value return pannum.',
+                        ],
+                    },
+                ],
+            },
+            {
+                label: '2',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**Logical OR (||)**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['`||` operator falsy values-ah check pannum.', 'Falsy values-na:'],
+                    },
+                    {
+                        type: 'sub-items',
+                        items: ['`false`', '`0`', "`''` (empty string)", '`null`', '`undefined`', '`NaN`'],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**Example:**',
+                    },
+                    {
+                        type: 'code',
+                        text: `const username = '';
+        const result = username || 'Guest';
+
+        console.log(result); // Guest`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**Explanation:**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            '`username` empty string-ah irukku.',
+                            'Empty string falsy value.',
+                            'So `Guest` return aagum.',
+                        ],
+                    },
+                ],
+            },
+            {
+                label: '3',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**Nullish Coalescing (??)**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            '`??` operator `null` and `undefined` mattum check pannum.',
+                            '`0`, `false`, empty string ellam valid values-ah consider pannum.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**Example:**',
+                    },
+                    {
+                        type: 'code',
+                        text: `const count = 0;
+        const result = count ?? 10;
+
+        console.log(result); // 0`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**Explanation:**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            '`count` value `0`.',
+                            'Zero `null` or `undefined` illa.',
+                            'So original value `0` return aagum.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Both nullish coalescing and logical OR are used to provide default values in JavaScript.',
+                            'The main difference is that logical OR checks all falsy values like 0, false, empty string, null, and undefined.',
+                            'But nullish coalescing only checks null and undefined. It treats 0, false, and empty string as valid values.',
+                            'For example, when handling an exam attempt count, I prefer ?? because zero is a valid value and should not be replaced by the default value.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer1: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'JavaScript-la nullish coalescing and logical OR rendu perum default values provide panna use pannuvom.',
+                            'Main difference enna na, logical OR 0, false, empty string, null, undefined madhiri ella falsy values-ah check pannum.',
+                            'Aana nullish coalescing null and undefined mattum check pannum. 0, false, empty string-ah valid values-ah consider pannum.',
+                            'For example, exam attempt count handle pannumbodhu ?? prefer pannuven. Yenna zero oru valid value, adha default value replace panna koodadhu.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        realProjectExample: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**Real-world Example – Archer Review**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Suppose student portal-la user exam attempt count maintain panrom.'],
+                    },
+                    {
+                        type: 'code',
+                        text: `const attemptCount = 0;
+
+        // Using ||
+        const attempts1 = attemptCount || 1;
+
+        // Using ??
+        const attempts2 = attemptCount ?? 1;
+
+        console.log(attempts1); // 1
+        console.log(attempts2); // 0`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**Explanation:**',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Student first time exam attempt pannumbodhu count `0` ah irukkalam.',
+                            '`||` use pannina `1` return aagum. Idhu incorrect.',
+                            '`??` use pannina original `0` preserve aagum.',
+                            'So indha scenario-la `??` better choice.',
+                        ],
+                    },
+                ],
+            },
+        ],
+    }),
 ];

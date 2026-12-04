@@ -238,7 +238,7 @@ export const javascriptQuestionsSet2: IQuestion[] = [
         title: 'How does `this` work in JavaScript?',
         difficulty: 'Intermediate',
         priority: 'medium',
-        status: 'completed',
+        status: 'in-progress',
         simpleExplanation: [
             {
                 label: '',
@@ -474,7 +474,7 @@ export const javascriptQuestionsSet2: IQuestion[] = [
         title: 'What is the difference between regular functions and arrow functions?',
         difficulty: 'Intermediate',
         priority: 'medium',
-        status: 'completed',
+        status: 'in-progress',
         simpleExplanation: [
             {
                 label: '',
@@ -757,7 +757,7 @@ export const javascriptQuestionsSet2: IQuestion[] = [
         title: 'Explain call(), apply(), and bind().',
         difficulty: 'Intermediate',
         priority: 'high',
-        status: 'completed',
+        status: 'in-progress',
         simpleExplanation: [
             {
                 label: '',

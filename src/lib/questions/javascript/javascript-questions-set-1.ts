@@ -9,7 +9,7 @@ export const javascriptQuestionsSet1: IQuestion[] = [
         title: 'What is the difference between var, let, and const?',
         difficulty: 'Intermediate',
         priority: 'high',
-        status: 'completed',
+        status: 'in-progress',
         simpleExplanation: [
             {
                 label: '',
