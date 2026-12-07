@@ -657,28 +657,26 @@ export const javascriptQuestionsSet4: IQuestion[] = [
                 blocks: [
                     {
                         type: 'code',
-                        text: `const debounceFunc = ((fn, delay) => {
-                                let timer;
+                        text: `const debounce = (func, delay) => {
+                            let timeoutId;
 
-                                return (...args) => {
-                                    clearTimeout(timer);
-                                    timer = setTimeout(() =>{
-                                    fn(...args)
-                                    }, delay);
-                                };
-                            })
+                            return (...arg) => {
+                                clearTimeout(timeoutId);
 
-                            const handleSearch = ((e) => {
-                                const value = e.target.value;
-                                setSearch(value);
-                                debounceFunc((value) => {
-                                console.log("API Response", value) 
-                                },500)
-                            });
-                            const debouncedSearch = debounce((query) => {
-                            console.log('Searching:', query);
-                            }, 500);
-                            input.addEventListener('input', (e) => debouncedSearch(e.target.value));`,
+                                timeoutId = setTimeout(() => {
+                                func(...arg);
+                                }, delay);
+                            }
+                            };
+
+                            const handleSearch = (value) => {
+                            console.log("Search Key Word is:", value);
+                            }
+
+                            const debounceSearch = debounce(handleSearch, 200);
+                            debounceSearch('Chan')
+                            setTimeout(() => debounceSearch("Nithya"),100);
+                            setTimeout(() => debounceSearch("Nithya Chandra"),200);`,
                     },
                     {
                         type: 'highlight',
@@ -927,7 +925,7 @@ export const javascriptQuestionsSet4: IQuestion[] = [
         topicId: 'javascript',
         title: 'What is throttling?',
         difficulty: 'Intermediate',
-        priority: 'low',
+        priority: 'high',
         status: 'in-progress',
         simpleExplanation: [
             {

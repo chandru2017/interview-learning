@@ -566,7 +566,7 @@ export const javascriptQuestionsSet8: IQuestion[] = [
         title: 'What are the different data types in JavaScript?',
         difficulty: 'Advanced',
         status: 'in-progress',
-        priority: 'low',
+        priority: 'medium',
         keyTopic: 'javascript-fundamentals',
         thanglishExplanation: [
             {

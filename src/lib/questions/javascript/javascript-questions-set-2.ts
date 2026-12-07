@@ -866,7 +866,7 @@ export const javascriptQuestionsSet2: IQuestion[] = [
                     {
                         type: 'bullets',
                         items: [
-                            '`call(), apply(),` and `bind()` are methods to set the value of this manually for a function.',
+                            '`call(), apply(),` and `bind()` methods use panni oru function-oda `this` value-ah namma manually set pannalam.',
                             '`call()` this ah set pannitu, function ah immediately execute pannum. Arguments ah comma separate panni pass pannanum.',
                             '`apply()` um `call()` maari this ah set pannitu function ah immediately execute pannum. Difference enna na, apply() la arguments ah array la pass pannanum.',
                             '`bind()` function ah execute pannaadhu. this set panni, oru new function return pannum. Adha later epo venalum call pannalam.',
