@@ -1,6 +1,8 @@
 import type { IQuestion } from '@/types';
 
 import { createQuestion } from '@/lib/questions/create-question';
+import LargeReactArchitect from '@/public/architect/react-high-level-architect.png';
+import FolderStructure from '@/public/architect/folder-structure.png';
 
 export const frontendArchitectureQuestionsSet1: IQuestion[] = [
     createQuestion({
@@ -203,6 +205,22 @@ export const frontendArchitectureQuestionsSet1: IQuestion[] = [
                 ],
             },
         ],
+        flowDiagram: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'High level Architecture Flow Diagram',
+                    },
+                    {
+                        type: 'image',
+                        url: LargeReactArchitect,
+                        loading: 'eager',
+                    },
+                ],
+            },
+        ],
     }),
 
     createQuestion({
@@ -212,7 +230,6 @@ export const frontendArchitectureQuestionsSet1: IQuestion[] = [
         difficulty: 'Advanced',
         status: 'in-progress',
         priority: 'high',
-
         simpleExplanation: [
             {
                 label: '',
@@ -229,7 +246,6 @@ export const frontendArchitectureQuestionsSet1: IQuestion[] = [
                 ],
             },
         ],
-
         seniorExplanation: [
             {
                 label: '',
@@ -248,7 +264,6 @@ export const frontendArchitectureQuestionsSet1: IQuestion[] = [
                 ],
             },
         ],
-
         simpleExample: [
             {
                 label: '',
@@ -279,7 +294,6 @@ export const frontendArchitectureQuestionsSet1: IQuestion[] = [
                 ],
             },
         ],
-
         realProjectExample: [
             {
                 label: '',
@@ -291,7 +305,6 @@ export const frontendArchitectureQuestionsSet1: IQuestion[] = [
                 ],
             },
         ],
-
         interviewAnswer: [
             {
                 label: '',
@@ -308,7 +321,6 @@ export const frontendArchitectureQuestionsSet1: IQuestion[] = [
                 ],
             },
         ],
-
         scenarioQuestions: [
             {
                 label: 'Scenario 1',
@@ -327,7 +339,6 @@ export const frontendArchitectureQuestionsSet1: IQuestion[] = [
                 ],
             },
         ],
-
         speakingPractice: [
             {
                 label: '',
@@ -403,6 +414,22 @@ export const frontendArchitectureQuestionsSet1: IQuestion[] = [
                             'Small app-ku simpler layout podhum; app grow aagumbodhu features clear-a separate pannalam.',
                             'Over-abstraction pannaama, team-ku easy-a follow panna rules document pannuvom.',
                         ],
+                    },
+                ],
+            },
+        ],
+        flowDiagram: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Folder Structure for a Large React Application',
+                    },
+                    {
+                        type: 'image',
+                        url: FolderStructure,
+                        loading: 'eager',
                     },
                 ],
             },

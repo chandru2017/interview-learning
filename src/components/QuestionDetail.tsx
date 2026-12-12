@@ -42,6 +42,7 @@ type SectionId =
     | 'speaking'
     | 'story'
     | 'scenario'
+    | 'flow-diagram'
     | 'requirements'
     | 'memory';
 
@@ -59,6 +60,7 @@ const SECTION_ORDER: {
         | 'realProjectExample'
         | 'interviewAnswer'
         | 'interviewAnswer1'
+        | 'flowDiagram'
         | 'speakingPractice'
         | 'conceptAsStory'
         | 'scenarioQuestions'
@@ -76,6 +78,7 @@ const SECTION_ORDER: {
     { id: 'project', key: 'realProjectExample' },
     { id: 'interview', key: 'interviewAnswer' },
     { id: 'interview-1', key: 'interviewAnswer1' },
+    { id: 'flow-diagram', key: 'flowDiagram' },
     { id: 'speaking', key: 'speakingPractice' },
     { id: 'story', key: 'conceptAsStory' },
     { id: 'scenario', key: 'scenarioQuestions' },
@@ -294,6 +297,18 @@ export const QuestionDetail = ({ topic, question: baseQuestion }: IQuestionDetai
                         showDescription={true}
                     >
                         <AnswerContent content={question.thanglishExplanation} />
+                    </Section>
+                )}
+
+                {question.flowDiagram && question.flowDiagram.length > 0 && (
+                    <Section
+                        id="flow-diagram"
+                        title="Flow Diagram"
+                        description="Detail explanation"
+                        open={openSection === 'flow-diagram'}
+                        onToggle={toggleSection}
+                    >
+                        <AnswerContent content={question.flowDiagram} />
                     </Section>
                 )}
 
