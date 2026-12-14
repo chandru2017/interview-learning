@@ -5,6 +5,7 @@ import { tanstackQueryConcept } from './tanstack-query';
 import { restApiIntegrationConcept } from './rest-api-integration';
 import { graphQlConcept } from './graphQl';
 import { testingConcept } from './testing';
+import { nodejs } from './nodejs';
 
 export const CONCEPT: IQuestion[] = [
     ...reduxConcept,
@@ -13,4 +14,5 @@ export const CONCEPT: IQuestion[] = [
     ...restApiIntegrationConcept,
     ...graphQlConcept,
     ...testingConcept,
+    ...nodejs,
 ];
