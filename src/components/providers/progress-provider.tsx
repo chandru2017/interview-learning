@@ -6,6 +6,8 @@ import { QUESTIONS } from '@/lib/data';
 import type { IQuestion, QuestionStatus, ITopic } from '@/types';
 
 const STORAGE_KEY = 'fip-progress';
+const STORAGE_VERSION_KEY = 'fip-progress-version';
+const STORAGE_VERSION = '3';
 const LISTENERS = new Set<() => void>();
 
 type StatusMap = Record<string, QuestionStatus>;
@@ -54,10 +56,18 @@ const emit = () => {
 const readStoredStatuses = (): StatusMap => {
     try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-            return {};
+        const storedStatuses = raw ? (JSON.parse(raw) as StatusMap) : {};
+
+        if (window.localStorage.getItem(STORAGE_VERSION_KEY) !== STORAGE_VERSION) {
+            for (const question of QUESTIONS) {
+                storedStatuses[question.id] = question.status;
+            }
+
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(storedStatuses));
+            window.localStorage.setItem(STORAGE_VERSION_KEY, STORAGE_VERSION);
         }
-        return JSON.parse(raw) as StatusMap;
+
+        return storedStatuses;
     } catch {
         return {};
     }

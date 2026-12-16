@@ -1,10 +1,12 @@
 import type { IQuestion } from '@/types';
 
 import { createQuestion } from './create-question';
+import { createRoleAndResponsibility, createSelfIntroductionQuestion } from './shared/features';
 
 export const aboutExperienceQuestions: IQuestion[] = [
+    createSelfIntroductionQuestion({ id: 'ae-1', topicId: 'about-experience' }),
     createQuestion({
-        id: 'ae-1',
+        id: 'ae-2',
         topicId: 'about-experience',
         title: 'Tell me about your professional journey',
         difficulty: 'Advanced',
@@ -40,7 +42,7 @@ export const aboutExperienceQuestions: IQuestion[] = [
         ],
     }),
     createQuestion({
-        id: 'ae-2',
+        id: 'ae-3',
         topicId: 'about-experience',
         title: 'What kind of projects have you worked on?',
         difficulty: 'Intermediate',
@@ -93,7 +95,7 @@ export const aboutExperienceQuestions: IQuestion[] = [
         ],
     }),
     createQuestion({
-        id: 'ae-3',
+        id: 'ae-4',
         topicId: 'about-experience',
         title: 'Which project are you most proud of?',
         difficulty: 'Intermediate',
@@ -144,7 +146,7 @@ export const aboutExperienceQuestions: IQuestion[] = [
         ],
     }),
     createQuestion({
-        id: 'ae-4',
+        id: 'ae-5',
         topicId: 'about-experience',
         title: 'What was your biggest technical challenge?',
         difficulty: 'Intermediate',
@@ -196,7 +198,7 @@ export const aboutExperienceQuestions: IQuestion[] = [
         ],
     }),
     createQuestion({
-        id: 'ae-5',
+        id: 'ae-6',
         topicId: 'about-experience',
         title: 'What is your current role and responsibility?',
         difficulty: 'Intermediate',
@@ -241,7 +243,7 @@ export const aboutExperienceQuestions: IQuestion[] = [
         ],
     }),
     createQuestion({
-        id: 'ae-6',
+        id: 'ae-7',
         topicId: 'about-experience',
         title: 'Describe your daily work.',
         difficulty: 'Intermediate',
@@ -287,7 +289,7 @@ export const aboutExperienceQuestions: IQuestion[] = [
         ],
     }),
     createQuestion({
-        id: 'ae-7',
+        id: 'ae-8',
         topicId: 'about-experience',
         title: 'Introduce yourself to the interviewer.',
         difficulty: 'Intermediate',
@@ -308,4 +310,5 @@ export const aboutExperienceQuestions: IQuestion[] = [
             },
         ],
     }),
+    createRoleAndResponsibility({ id: 'ae-9', topicId: 'about-experience' }),
 ];

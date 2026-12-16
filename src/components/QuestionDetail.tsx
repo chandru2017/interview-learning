@@ -115,7 +115,7 @@ export const QuestionDetail = ({ topic, question: baseQuestion }: IQuestionDetai
     const currentPosition = currentIndex >= 0 ? currentIndex + 1 : 0;
     const totalQuestions = sortedTopicQuestions.length;
     const remainingQuestions = totalQuestions - currentPosition;
-    const completedQuestions = sortedTopicQuestions.filter((q) => q.status === 'completed').length;
+    const completedQuestions = sortedTopicQuestions.filter((q) => getQuestion(q).status === 'completed').length;
 
     if (question.id !== sectionQuestionId) {
         setSectionQuestionId(question.id);
@@ -155,7 +155,7 @@ export const QuestionDetail = ({ topic, question: baseQuestion }: IQuestionDetai
                 </Button>
             </div>
 
-            <header className="sticky -top-8 z-40 mb-8 bg-background/95 backdrop-blur-sm -mx-4">
+            <header className="lg:sticky lg:-top-8 z-40 mb-8 bg-background/95 backdrop-blur-sm -mx-4">
                 <div className="px-4 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                         <h1 className="text-[1.75rem] leading-snug font-semibold tracking-tight text-foreground sm:text-3xl flex-1">

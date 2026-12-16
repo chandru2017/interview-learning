@@ -33,7 +33,7 @@ export const createSelfIntroductionQuestion = ({ id, topicId }: ISelfIntroductio
                         items: [
                             'Hello, my name is Chandrasekaran.',
                             `I have over ${softwareExperienceYears} years of experience in software development, including more than ${handsOnExperienceYears} years of hands-on experience with React.js.`,
-                            'Currently, I am working as a Senior Frontend Engineer and Frontend Lead at Tartlabs.',
+                            'Most recently, I worked as a Senior Frontend Engineer and Frontend Lead at Tartlabs.',
                             'My main technical skills are React.js, Next.js, JavaScript, TypeScript, and Tailwind CSS.',
                             'I have experience in building scalable web applications, developing reusable components, integrating REST APIs, and improving application performance.',
                             'I have also worked on frontend architecture, technical SEO, and WCAG accessibility.',

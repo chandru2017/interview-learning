@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, Circle, CircleCheck, RotateCcw } from 'lucide-react';
 
 import { Breadcrumb } from '@/components/Breadcrumb';
+import { useProgress } from '@/components/providers/progress-provider';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -29,7 +30,8 @@ interface IQuestionListProps {
 }
 
 export const QuestionList = ({ topic }: IQuestionListProps) => {
-    const questions = sortQuestionsByPriority(getQuestionsByTopic(topic.id));
+    const { getQuestion, resetTopicProgress } = useProgress();
+    const questions = sortQuestionsByPriority(getQuestionsByTopic(topic.id)).map(getQuestion);
 
     const progress = {
         total: questions.length,
@@ -43,7 +45,7 @@ export const QuestionList = ({ topic }: IQuestionListProps) => {
                 `Reset progress for ${topic.name}? Completed and In Progress status in this topic will be cleared.`,
             )
         ) {
-            // Reset logic handled by parent ProgressProvider
+            resetTopicProgress(topic.id);
         }
     };
 
