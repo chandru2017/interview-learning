@@ -87,6 +87,7 @@ export interface IQuestion {
     how?: AnswerContent;
     requirements?: AnswerContent;
     flowDiagram?: AnswerContent;
+    tips?: AnswerContent;
 }
 
 export interface ITopic {

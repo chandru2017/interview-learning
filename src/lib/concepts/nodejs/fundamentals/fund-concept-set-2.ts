@@ -730,4 +730,244 @@ Timer Callback`,
             },
         ],
     }),
+    createQuestion({
+        id: 'node-js-9',
+        topicId: 'nodejs',
+        title: 'Event Loop in Node.js',
+        difficulty: 'Advanced',
+        status: 'in-progress',
+        what: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Event Loop enpathu  Node.js-la asynchronous operations-oda callbacks eppo execute aaganum nu manage pannura mechanism.',
+                            'Simple-ah sollanumna, Call Stack-la synchronous JavaScript execution mudinju stack empty aagumbodhu, ready-ah irukkura asynchronous callbacks-ah Event Loop coordinate panni execute panna help pannum.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        why: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Event Loop use pannurathoda main purpose:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Main JavaScript thread block aagama irukka.',
+                            'Asynchronous operations handle panna.',
+                            'Multiple requests efficiently process panna.',
+                            'I/O operations complete aana callbacks execute panna.',
+                            'Application responsive-ah irukka.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        how: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**How – Eppadi work aaguthu?**',
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Event Loop eppadi work aaguthunu indha simple flow-la paarpom.',
+                    },
+                    {
+                        type: 'image',
+                        url: NodejsEventLoopImg,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Step-by-step:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'JavaScript code Call Stack-la execute aagum.',
+                            'Async operation request pannumbodhu, Node.js adhai timer, OS or libuv moolama handle panna arrange pannum.',
+                            'Andha operation complete aana callback execute panna ready aagum.',
+                            'Event Loop Node.js-oda event phases moolama ready callbacks-ah process pannum.',
+                            'Callback execute aagumbodhu adhu Call Stack-la run aagum.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Node.js Event Loop phases:',
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Node.js Event Loop-la several phases irukku:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Timers – `setTimeout()` and `setInterval()` callbacks.',
+                            'Pending Callbacks – sila deferred system I/O callbacks.',
+                            'Poll – I/O events and callbacks process pannum.',
+                            'Check – `setImmediate()` callbacks.',
+                            'Close Callbacks – close events, for example socket close.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'The Event Loop is a mechanism in Node.js that manages asynchronous operations.',
+                            'It allows Node.js to execute non-blocking operations without blocking the main JavaScript thread.',
+                            'When an asynchronous operation completes, the Event Loop helps schedule its callback for execution.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer1: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Event Loop enpathu Node.js-la asynchronous operations-ah manage pannura mechanism.',
+                            'Idhu main JavaScript thread block aagama asynchronous operations handle panna help pannum.',
+                            'Async operation complete aana, adhoda callback execute aaga Event Loop coordinate pannum.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        thanglishExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Event Loop-ah oru traffic signal madhiri imagine pannikko.',
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Road-la vehicles wait pannittu irukkum. Traffic signal green aana vehicles move aagum.',
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Same madhiri:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Call Stack = JavaScript execution nadakkura place.',
+                            'Async callbacks = Execute aaga ready-ah wait pannura work.',
+                            'Event Loop = Endha callback eppo execute aaganum nu coordinate pannura mechanism.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Call Stack busy-ah irundha, callback immediate-ah execute aaga mudiyadhu. Stack execution-ku ready aana piragu callback process aagum.',
+                    },
+                ],
+            },
+        ],
+        simpleExample: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'code',
+                        text: `console.log("Start");
+
+setTimeout(() => {
+  console.log("Timer Callback");
+}, 0);
+
+console.log("End");`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Output:',
+                    },
+                    {
+                        type: 'code',
+                        text: `Start
+End
+Timer Callback`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Eppadi execute aaguthu?',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'console.log("Start") execute aagum.',
+                            'setTimeout() timer callback-ah schedule pannum.',
+                            'Adutha line execute aagi End print aagum.',
+                            'Synchronous code mudinja piragu timer callback execute aagum.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Important: setTimeout(..., 0) kuduthalum callback immediate-ah execute aagadhu. Minimum delay and Event Loop scheduling depend pannum.',
+                    },
+                ],
+            },
+        ],
+        realProjectExample: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Nammoda GraphQL Todo App-la indha example paaru:',
+                    },
+                    {
+                        type: 'code',
+                        text: `const resolvers = {
+                        Query: {
+                            todos: async () => {
+                            const todos = await prisma.todo.findMany();
+
+                            return todos;
+                            },
+                        },
+                        };`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Execution flow:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Frontend-lendhu todos GraphQL query varum.',
+                            'GraphQL Yoga todos resolver-ah call pannum.',
+                            'Resolver database query request pannum.',
+                            'Database operation complete aagura varaikkum JavaScript thread block aagadhu.',
+                            'Database response vandhadhum await-ku appuram irukkura code continue aagum.',
+                            'Resolver result frontend-ku return aagum.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Inga Event Loop, asynchronous operations complete aagumbodhu JavaScript continuation execute aaga coordinate pannurathula important role play pannuthu.',
+                    },
+                ],
+            },
+        ],
+    }),
 ];

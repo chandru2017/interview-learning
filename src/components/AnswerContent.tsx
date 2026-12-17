@@ -168,6 +168,7 @@ const ContentBlockView = ({ block, contentLength }: { block: ContentBlock; conte
                             <TableRow className="bg-muted/50 hover:bg-muted/50">
                                 <TableHead scope="col">{block.content.toolA}</TableHead>
                                 <TableHead scope="col">{block.content.toolB}</TableHead>
+                                {block.content.toolC && <TableHead scope="col">{block.content.toolC}</TableHead>}
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -175,6 +176,7 @@ const ContentBlockView = ({ block, contentLength }: { block: ContentBlock; conte
                                 <TableRow key={`${row.toolA}-${row.toolB}-${index}`}>
                                     <TableCell>{row.toolA}</TableCell>
                                     <TableCell>{row.toolB}</TableCell>
+                                    {row.toolC && <TableCell>{row.toolC}</TableCell>}
                                 </TableRow>
                             ))}
                         </TableBody>

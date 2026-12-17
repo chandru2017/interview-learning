@@ -44,6 +44,7 @@ type SectionId =
     | 'scenario'
     | 'flow-diagram'
     | 'requirements'
+    | 'tips'
     | 'memory';
 
 const SECTION_ORDER: {
@@ -66,6 +67,7 @@ const SECTION_ORDER: {
         | 'scenarioQuestions'
         | 'memoryTrick'
         | 'requirements'
+        | 'tips'
     >;
 }[] = [
     { id: 'simple', key: 'simpleExplanation' },
@@ -84,6 +86,7 @@ const SECTION_ORDER: {
     { id: 'scenario', key: 'scenarioQuestions' },
     { id: 'memory', key: 'memoryTrick' },
     { id: 'requirements', key: 'requirements' },
+    { id: 'tips', key: 'tips' },
 ];
 
 const getAvailableSections = (question: IQuestion): SectionId[] => {
@@ -393,6 +396,18 @@ export const QuestionDetail = ({ topic, question: baseQuestion }: IQuestionDetai
                         onToggle={toggleSection}
                     >
                         <AnswerContent content={question.memoryTrick} />
+                    </Section>
+                )}
+
+                {question?.tips?.length && question.tips.length > 0 && (
+                    <Section
+                        id="tips"
+                        title="Interview Tips"
+                        description="Interview tips"
+                        open={openSection === 'tips'}
+                        onToggle={toggleSection}
+                    >
+                        <AnswerContent content={question.tips} />
                     </Section>
                 )}
             </div>
