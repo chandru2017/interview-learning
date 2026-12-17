@@ -8,7 +8,7 @@ import { useProgress } from '@/components/providers/progress-provider';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { getQuestionsByTopic, sortQuestionsByPriority } from '@/lib/data';
+import { getTopicQuestionsInDisplayOrder } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import type { ITopic, QuestionPriority } from '@/types';
 
@@ -31,7 +31,7 @@ interface IQuestionListProps {
 
 export const QuestionList = ({ topic }: IQuestionListProps) => {
     const { getQuestion, resetTopicProgress } = useProgress();
-    const questions = sortQuestionsByPriority(getQuestionsByTopic(topic.id)).map(getQuestion);
+    const questions = getTopicQuestionsInDisplayOrder(topic.id).map(getQuestion);
 
     const progress = {
         total: questions.length,

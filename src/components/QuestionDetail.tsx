@@ -10,7 +10,7 @@ import { useProgress } from '@/components/providers/progress-provider';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { getAdjacentQuestionIds, getQuestionsByTopic, sortQuestionsByPriority } from '@/lib/data';
+import { getAdjacentQuestionIds, getTopicQuestionsInDisplayOrder } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import type { IQuestion, ITopic, QuestionPriority } from '@/types';
 
@@ -112,13 +112,12 @@ export const QuestionDetail = ({ topic, question: baseQuestion }: IQuestionDetai
     const [sectionQuestionId, setSectionQuestionId] = useState(question.id);
 
     // Get sorted questions for progress tracking
-    const topicQuestions = getQuestionsByTopic(topic.id);
-    const sortedTopicQuestions = sortQuestionsByPriority(topicQuestions);
-    const currentIndex = sortedTopicQuestions.findIndex((q) => q.id === question.id);
+    const topicQuestions = getTopicQuestionsInDisplayOrder(topic.id);
+    const currentIndex = topicQuestions.findIndex((q) => q.id === question.id);
     const currentPosition = currentIndex >= 0 ? currentIndex + 1 : 0;
-    const totalQuestions = sortedTopicQuestions.length;
+    const totalQuestions = topicQuestions.length;
     const remainingQuestions = totalQuestions - currentPosition;
-    const completedQuestions = sortedTopicQuestions.filter((q) => getQuestion(q).status === 'completed').length;
+    const completedQuestions = topicQuestions.filter((q) => getQuestion(q).status === 'completed').length;
 
     if (question.id !== sectionQuestionId) {
         setSectionQuestionId(question.id);

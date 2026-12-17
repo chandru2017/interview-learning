@@ -20,6 +20,13 @@ export const sortQuestionsByPriority = (questions: IQuestion[]): IQuestion[] => 
     });
 };
 
+const PRIORITY_SORT_TOPIC_IDS = new Set(['javascript', 'react', 'nextjs']);
+
+export const getTopicQuestionsInDisplayOrder = (topicId: string): IQuestion[] => {
+    const questions = getQuestionsByTopic(topicId);
+    return PRIORITY_SORT_TOPIC_IDS.has(topicId) ? sortQuestionsByPriority(questions) : questions;
+};
+
 export const TOPICS: ITopic[] = [
     {
         id: 'about-experience',
@@ -306,7 +313,7 @@ export const getAdjacentQuestionIds = (
     topicId: string,
     questionId: string,
 ): { previousId: string | null; nextId: string | null } => {
-    const questions = sortQuestionsByPriority(getQuestionsByTopic(topicId));
+    const questions = getTopicQuestionsInDisplayOrder(topicId);
     const index = questions.findIndex((question) => question.id === questionId);
 
     if (index === -1) {
