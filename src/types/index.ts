@@ -39,6 +39,7 @@ export type TopicSection =
     | 'CODING'
     | 'FINAL REVISION'
     | 'COMPANY SPECIFIC'
+    | 'SCREENING'
     | 'CONCEPT';
 
 export type ContentBlock =

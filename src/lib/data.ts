@@ -276,6 +276,14 @@ export const TOPICS: ITopic[] = [
         questionCount: 0,
         completedCount: 0,
     },
+    {
+        id: 'screening',
+        name: 'Screening',
+        section: 'SCREENING',
+        icon: 'Info',
+        questionCount: 0,
+        completedCount: 0,
+    },
 ];
 
 const SECTION_ORDER: TopicSection[] = [
@@ -291,6 +299,7 @@ const SECTION_ORDER: TopicSection[] = [
     'FINAL REVISION',
     'COMPANY SPECIFIC',
     'CONCEPT',
+    'SCREENING',
 ];
 
 export const getTopicById = (topicId: string): ITopic | undefined => {

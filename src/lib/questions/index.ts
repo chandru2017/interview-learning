@@ -21,6 +21,7 @@ import { tanStackQueryQuestions } from './tanstack/tanstack-query';
 import { oneIndiaQuestions } from './one-data';
 import { hrQuestions } from './hr';
 import { CONCEPT } from '../concepts';
+import { screeningQuestions } from './screening';
 
 export const QUESTIONS: IQuestion[] = [
     ...aboutExperienceQuestions,
@@ -44,6 +45,7 @@ export const QUESTIONS: IQuestion[] = [
     ...tanStackQueryQuestions,
     ...oneIndiaQuestions,
     ...CONCEPT,
+    ...screeningQuestions,
 ];
 
 export {
@@ -68,4 +70,5 @@ export {
     tanStackQueryQuestions,
     oneIndiaQuestions,
     CONCEPT,
+    screeningQuestions,
 };

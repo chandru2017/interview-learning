@@ -26,7 +26,7 @@ export const Header = () => {
     };
 
     return (
-        <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-3 border-b border-border/70 bg-background/70 px-4 backdrop-blur-xl supports-backdrop-filter:bg-background/55 sm:px-5">
+        <header className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-3 border-b border-border/70 bg-background/70 px-4 backdrop-blur-xl supports-backdrop-filter:bg-background/55 sm:px-5">
             <div className="flex min-w-0 flex-1 items-center gap-2 lg:gap-4">
                 <Button
                     type="button"
