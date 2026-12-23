@@ -3,6 +3,8 @@ import type { IQuestion } from '@/types';
 import { createQuestion } from '@/lib/questions/create-question';
 import SingleThreadedImg from '@/public/concept/nodejs/single-threaded-javascript-excution.png';
 import NodejsEventLoopImg from '@/public/concept/nodejs/nodejs-event-loop.png';
+import CallbackQueueFlowImg from '@/public/concept/nodejs/callback-queue-flow-img.png';
+import MicrotaskQueueFlowImg from '@/public/concept/nodejs/microtask-queue-execution-flow.png';
 
 export const nodeFundConceptSet2: IQuestion[] = [
     createQuestion({
@@ -733,7 +735,7 @@ Timer Callback`,
     createQuestion({
         id: 'node-js-9',
         topicId: 'nodejs',
-        title: 'Event Loop in Node.js',
+        title: 'Callback Queue in Node.js',
         difficulty: 'Advanced',
         status: 'in-progress',
         what: [
@@ -743,8 +745,9 @@ Timer Callback`,
                     {
                         type: 'bullets',
                         items: [
-                            'Event Loop enpathu  Node.js-la asynchronous operations-oda callbacks eppo execute aaganum nu manage pannura mechanism.',
-                            'Simple-ah sollanumna, Call Stack-la synchronous JavaScript execution mudinju stack empty aagumbodhu, ready-ah irukkura asynchronous callbacks-ah Event Loop coordinate panni execute panna help pannum.',
+                            'Callback Queue enpathu asynchronous operation complete aana piragu, execute aaga ready-ah irukkura callbacks wait pannura queue.',
+                            'Idhai Task Queue or Macrotask Queue-num solluvanga (context based).',
+                            'Idhu FIFO (First In, First Out) principle-la work aagum; first-ah queue-kulla vandha callback first-ah process aagum.',
                         ],
                     },
                 ],
@@ -756,16 +759,15 @@ Timer Callback`,
                 blocks: [
                     {
                         type: 'paragraph',
-                        text: 'Event Loop use pannurathoda main purpose:',
+                        text: 'Callback Queue use pannurathoda main purpose:',
                     },
                     {
                         type: 'bullets',
                         items: [
-                            'Main JavaScript thread block aagama irukka.',
-                            'Asynchronous operations handle panna.',
-                            'Multiple requests efficiently process panna.',
-                            'I/O operations complete aana callbacks execute panna.',
-                            'Application responsive-ah irukka.',
+                            'Async callbacks-ah organize panna.',
+                            'Callback execution order maintain panna.',
+                            'Call Stack busy-ah irukkumbodhu callbacks wait panna.',
+                            'Event Loop callbacks-ah appropriate time-la execute panna help panna.',
                         ],
                     },
                 ],
@@ -781,11 +783,11 @@ Timer Callback`,
                     },
                     {
                         type: 'paragraph',
-                        text: 'Event Loop eppadi work aaguthunu indha simple flow-la paarpom.',
+                        text: 'Callback Queue execution flow indha simple diagram-la paarpom.',
                     },
                     {
                         type: 'image',
-                        url: NodejsEventLoopImg,
+                        url: CallbackQueueFlowImg,
                     },
                     {
                         type: 'paragraph',
@@ -794,29 +796,22 @@ Timer Callback`,
                     {
                         type: 'bullets',
                         items: [
-                            'JavaScript code Call Stack-la execute aagum.',
-                            'Async operation request pannumbodhu, Node.js adhai timer, OS or libuv moolama handle panna arrange pannum.',
-                            'Andha operation complete aana callback execute panna ready aagum.',
-                            'Event Loop Node.js-oda event phases moolama ready callbacks-ah process pannum.',
-                            'Callback execute aagumbodhu adhu Call Stack-la run aagum.',
+                            'JavaScript-la `setTimeout()` call pannuvom.',
+                            'Timer complete aana callback execute aaga ready aagum.',
+                            'Callback appropriate queue-la wait pannum.',
+                            'Event Loop, Call Stack available-ah irukkumbodhu callback-ah execute panna allow pannum.',
+                            'Callback Call Stack-la execute aagum.',
                         ],
                     },
                     {
                         type: 'paragraph',
-                        text: 'Node.js Event Loop phases:',
-                    },
-                    {
-                        type: 'paragraph',
-                        text: 'Node.js Event Loop-la several phases irukku:',
+                        text: 'Important note:',
                     },
                     {
                         type: 'bullets',
                         items: [
-                            'Timers – `setTimeout()` and `setInterval()` callbacks.',
-                            'Pending Callbacks – sila deferred system I/O callbacks.',
-                            'Poll – I/O events and callbacks process pannum.',
-                            'Check – `setImmediate()` callbacks.',
-                            'Close Callbacks – close events, for example socket close.',
+                            'Node.js-la callbacks ellam ore queue-la mattum wait pannaadhu; different Event Loop phases-ku different callback handling irukku.',
+                            'Indha example-la timer callback pathi simple-ah explain panrom.',
                         ],
                     },
                 ],
@@ -829,9 +824,9 @@ Timer Callback`,
                     {
                         type: 'bullets',
                         items: [
-                            'The Event Loop is a mechanism in Node.js that manages asynchronous operations.',
-                            'It allows Node.js to execute non-blocking operations without blocking the main JavaScript thread.',
-                            'When an asynchronous operation completes, the Event Loop helps schedule its callback for execution.',
+                            'The Callback Queue stores callbacks that are ready for execution after asynchronous operations.',
+                            'It generally follows the FIFO principle.',
+                            'The Event Loop coordinates with the Call Stack and executes callbacks when the JavaScript execution stack is available.',
                         ],
                     },
                 ],
@@ -844,9 +839,9 @@ Timer Callback`,
                     {
                         type: 'bullets',
                         items: [
-                            'Event Loop enpathu Node.js-la asynchronous operations-ah manage pannura mechanism.',
-                            'Idhu main JavaScript thread block aagama asynchronous operations handle panna help pannum.',
-                            'Async operation complete aana, adhoda callback execute aaga Event Loop coordinate pannum.',
+                            'Callback Queue enpathu asynchronous operations complete aana piragu execute aaga ready-ah irukkura callbacks wait pannura place.',
+                            'Idhu generally FIFO principle-la work aagum.',
+                            'Event Loop, Call Stack available-ah irukkumbodhu callbacks-ah execute panna coordinate pannum.',
                         ],
                     },
                 ],
@@ -858,44 +853,45 @@ Timer Callback`,
                 blocks: [
                     {
                         type: 'paragraph',
-                        text: 'Event Loop-ah oru traffic signal madhiri imagine pannikko.',
-                    },
-                    {
-                        type: 'paragraph',
-                        text: 'Road-la vehicles wait pannittu irukkum. Traffic signal green aana vehicles move aagum.',
-                    },
-                    {
-                        type: 'paragraph',
-                        text: 'Same madhiri:',
+                        text: 'Oru bank token system example eduthuppom.',
                     },
                     {
                         type: 'bullets',
                         items: [
-                            'Call Stack = JavaScript execution nadakkura place.',
-                            'Async callbacks = Execute aaga ready-ah wait pannura work.',
-                            'Event Loop = Endha callback eppo execute aaganum nu coordinate pannura mechanism.',
+                            'Customers = Callbacks',
+                            'Token Queue = Callback Queue',
+                            'Counter = Call Stack',
+                            'Token calling system = Event Loop',
                         ],
                     },
                     {
                         type: 'paragraph',
-                        text: 'Call Stack busy-ah irundha, callback immediate-ah execute aaga mudiyadhu. Stack execution-ku ready aana piragu callback process aagum.',
+                        text: 'Customers token vaangittu queue-la wait pannuvanga. Counter free aana, next customer call pannapaduvanga.',
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Same madhiri JavaScript-la Call Stack busy-ah irundha callback execute aaga mudiyadhu. Stack available aana piragu Event Loop callback execution-ah coordinate pannum.',
                     },
                 ],
             },
         ],
         simpleExample: [
             {
-                label: '1',
+                label: '',
                 blocks: [
                     {
                         type: 'code',
                         text: `console.log("Start");
 
-setTimeout(() => {
-  console.log("Timer Callback");
-}, 0);
+        setTimeout(() => {
+        console.log("Callback 1");
+        }, 1000);
 
-console.log("End");`,
+        setTimeout(() => {
+        console.log("Callback 2");
+        }, 1000);
+
+        console.log("End");`,
                     },
                     {
                         type: 'paragraph',
@@ -904,25 +900,27 @@ console.log("End");`,
                     {
                         type: 'code',
                         text: `Start
-End
-Timer Callback`,
+        End
+        Callback 1
+        Callback 2`,
                     },
                     {
                         type: 'paragraph',
-                        text: 'Eppadi execute aaguthu?',
+                        text: 'Explanation:',
                     },
                     {
                         type: 'bullets',
                         items: [
-                            'console.log("Start") execute aagum.',
-                            'setTimeout() timer callback-ah schedule pannum.',
-                            'Adutha line execute aagi End print aagum.',
-                            'Synchronous code mudinja piragu timer callback execute aagum.',
+                            'Start execute aagum.',
+                            'First timer register aagum.',
+                            'Second timer register aagum.',
+                            'End execute aagum.',
+                            'Timers ready aana piragu callbacks execute aagum.',
                         ],
                     },
                     {
                         type: 'paragraph',
-                        text: 'Important: setTimeout(..., 0) kuduthalum callback immediate-ah execute aagadhu. Minimum delay and Event Loop scheduling depend pannum.',
+                        text: 'Inga rendu timers-um same delay-la start aagurathala, indha example-la first register panna callback first execute aagum.',
                     },
                 ],
             },
@@ -933,19 +931,15 @@ Timer Callback`,
                 blocks: [
                     {
                         type: 'paragraph',
-                        text: 'Nammoda GraphQL Todo App-la indha example paaru:',
+                        text: 'Nammoda GraphQL Todo App-la asynchronous API operation example:',
                     },
                     {
                         type: 'code',
-                        text: `const resolvers = {
-                        Query: {
-                            todos: async () => {
-                            const todos = await prisma.todo.findMany();
+                        text: `async function fetchTodos() {
+        const todos = await prisma.todo.findMany();
 
-                            return todos;
-                            },
-                        },
-                        };`,
+        return todos;
+        }`,
                     },
                     {
                         type: 'paragraph',
@@ -954,17 +948,291 @@ Timer Callback`,
                     {
                         type: 'bullets',
                         items: [
-                            'Frontend-lendhu todos GraphQL query varum.',
-                            'GraphQL Yoga todos resolver-ah call pannum.',
-                            'Resolver database query request pannum.',
-                            'Database operation complete aagura varaikkum JavaScript thread block aagadhu.',
-                            'Database response vandhadhum await-ku appuram irukkura code continue aagum.',
-                            'Resolver result frontend-ku return aagum.',
+                            'Frontend todos query send pannum.',
+                            'GraphQL resolver execute aagum.',
+                            'Prisma database query request pannum.',
+                            'Database response varumbodhu Promise settle aagum.',
+                            'await-ku appuram irukkura continuation microtask scheduling moolama execute aagum.',
                         ],
                     },
                     {
                         type: 'paragraph',
-                        text: 'Inga Event Loop, asynchronous operations complete aagumbodhu JavaScript continuation execute aaga coordinate pannurathula important role play pannuthu.',
+                        text: 'Important distinction: Indha Prisma Promise continuation normal Callback Queue-la wait pannaadhu; Promise reactions Microtask Queue-la schedule aagum. Adha next topic-la detail-ah paarkalam.',
+                    },
+                ],
+            },
+        ],
+    }),
+    createQuestion({
+        id: 'node-js-10',
+        topicId: 'nodejs',
+        title: 'Microtask Queue in Node.js',
+        difficulty: 'Advanced',
+        status: 'in-progress',
+        what: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Microtask Queue enpathu Promise callbacks and other high-priority asynchronous callbacks execute aaga wait pannura queue.',
+                            'JavaScript-la Promise `.then()`, `.catch()`, `.finally()` callbacks Microtask Queue-la schedule aagum.',
+                            'Node.js-la `process.nextTick()`-ku separate queue irukku; adhu Promise Microtask Queue-oda same queue illa.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        why: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Microtask Queue use pannurathoda main purpose:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Promise callbacks execute panna.',
+                            'async/await asynchronous continuation handle panna.',
+                            'Synchronous code mudinja udane pending microtasks process panna.',
+                            'Asynchronous code execution order maintain panna.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Important: Microtasks generally normal timer callbacks vida earlier-ah process aagum.',
+                    },
+                ],
+            },
+        ],
+        how: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**How – Eppadi work aaguthu?**',
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Microtask Queue execution flow indha simple diagram-la paarpom.',
+                    },
+                    {
+                        type: 'image',
+                        url: MicrotaskQueueFlowImg,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Step-by-step:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'First synchronous JavaScript code execute aagum.',
+                            'Promise callback schedule aana Microtask Queue-la wait pannum.',
+                            'Synchronous execution mudiyum.',
+                            'Pending microtasks process aagum.',
+                            'Microtasks complete aana piragu Event Loop next phase-ku move aagum.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Note: Node.js-la `process.nextTick()` queue-ku Promise microtasks vida special priority irukku; adhaiyum example-la paarkalam.',
+                    },
+                ],
+            },
+        ],
+        interviewAnswer: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'The Microtask Queue stores high-priority callbacks such as Promise handlers.',
+                            'After synchronous code execution, Node.js processes pending microtasks before moving to the next Event Loop phase.',
+                            'It is commonly used by Promises and async/await.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer1: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Microtask Queue enpathu Promise callbacks madhiri high-priority callbacks wait pannura queue.',
+                            'Synchronous code execution mudinja piragu, Node.js pending microtasks-ah process pannittu next Event Loop phase-ku pogum.',
+                            'Promises and async/await indha mechanism use pannum.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        thanglishExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Oru office example eduthuppom. Unakku two types of work irukku:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: ['Urgent work – Microtask Queue', 'Normal scheduled work – Timer callbacks'],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Current work mudinja udane urgent work-ah first complete pannuva. Adhukku appuram normal scheduled work handle pannuva.',
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Same madhiri JavaScript-la synchronous execution mudinja udane pending microtasks process aagum. Adhukku piragu next Event Loop phase callbacks execute aagum.',
+                    },
+                ],
+            },
+        ],
+        simpleExample: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Example 1 – Promise vs setTimeout',
+                    },
+                    {
+                        type: 'code',
+                        text: `console.log("Start");
+
+        setTimeout(() => {
+        console.log("Timer");
+        }, 0);
+
+        Promise.resolve().then(() => {
+        console.log("Promise");
+        });
+
+        console.log("End");`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Output:',
+                    },
+                    {
+                        type: 'code',
+                        text: `Start
+        End
+        Promise
+        Timer`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Explanation:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Start execute aagum.',
+                            'Timer callback schedule aagum.',
+                            'Promise callback Microtask Queue-la schedule aagum.',
+                            'End execute aagum.',
+                            'Synchronous code mudiyum.',
+                            'Promise callback first execute aagum.',
+                            'Timer callback adutha Event Loop phase-la execute aagum.',
+                        ],
+                    },
+                ],
+            },
+            {
+                label: '2',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Example 2 – process.nextTick() vs Promise',
+                    },
+                    {
+                        type: 'code',
+                        text: `console.log("Start");
+
+        Promise.resolve().then(() => {
+        console.log("Promise");
+        });
+
+        process.nextTick(() => {
+        console.log("Next Tick");
+        });
+
+        console.log("End");`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Output in normal Node.js CommonJS execution:',
+                    },
+                    {
+                        type: 'code',
+                        text: `Start
+        End
+        Next Tick
+        Promise`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '`process.nextTick()` callback, Promise microtask-ku munnadi process aagum in this example.',
+                    },
+                ],
+            },
+        ],
+        realProjectExample: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Nammoda GraphQL Todo App-la async/await use pannumbodhu Microtask Queue concept work aaguthu.',
+                    },
+                    {
+                        type: 'code',
+                        text: `async function getTodos() {
+        console.log("Fetching todos");
+
+        const todos = await prisma.todo.findMany();
+
+        console.log("Todos received");
+
+        return todos;
+        }
+
+        console.log("Request started");
+
+        getTodos();
+
+        console.log("Request processing");`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Execution flow:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Request started print aagum.',
+                            'getTodos() call aagum.',
+                            'Fetching todos print aagum.',
+                            'await database response-kaga function continuation-ah suspend pannum.',
+                            'Main JavaScript execution continue aagi Request processing print aagum.',
+                            'Database Promise resolve aana, await-ku appuram irukkura continuation Promise microtask-ah schedule aagum.',
+                            'Todos received print aagum.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Idhan moolama database response wait pannumbodhu main JavaScript thread block aagama irukkum.',
                     },
                 ],
             },
