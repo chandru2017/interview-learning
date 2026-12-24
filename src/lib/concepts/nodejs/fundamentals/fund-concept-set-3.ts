@@ -4,6 +4,7 @@ import { createQuestion } from '@/lib/questions/create-question';
 import NonBlockingIOFlowImg from '@/public/concept/nodejs/non-blocking-flow.png';
 import CallbackFlowImg from '@/public/concept/nodejs/callback-flow.png';
 import PromiseFlowImg from '@/public/concept/nodejs/promise-excution-flow.png';
+import ErrorHandlingFlowImg from '@/public/concept/nodejs/error-handling-flow.png';
 
 export const nodeFundConceptSet3: IQuestion[] = [
     createQuestion({
@@ -1093,6 +1094,288 @@ export const nodeFundConceptSet3: IQuestion[] = [
                     {
                         type: 'paragraph',
                         text: 'Idhu nammoda actual Todo App-la irukkura Prisma asynchronous database operations-oda same Promise concept.',
+                    },
+                ],
+            },
+        ],
+    }),
+    createQuestion({
+        id: 'node-js-15',
+        topicId: 'nodejs',
+        title: 'Asynchronous: Error Handling in Node.js',
+        difficulty: 'Advanced',
+        status: 'in-progress',
+        what: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Error Handling enpathu application execute aagumbodhu varra errors-ah identify panni, handle panni, appropriate response return pannura process.',
+                            'Node.js-la different types of errors irukkum: Syntax Error (syntax mistake), Runtime Error (execution time error), Operational Error (DB/network/file failures), Logical Error (incorrect result).',
+                        ],
+                    },
+                ],
+            },
+        ],
+        why: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Error Handling use pannurathoda main reasons:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Application unexpected-ah crash aagama protect panna.',
+                            'Errors identify and debug panna.',
+                            'User-friendly error messages return panna.',
+                            'API reliability improve panna.',
+                            'Sensitive internal error details expose aagama prevent panna.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        how: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**How – Eppadi work aaguthu?**',
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Node.js error handling execution flow indha diagram-la paarpom.',
+                    },
+                    {
+                        type: 'image',
+                        url: ErrorHandlingFlowImg,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Common error-handling methods:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            '`try/catch` – Synchronous and awaited asynchronous errors handle panna.',
+                            '`.catch()` – Promise rejection handle panna.',
+                            '`throw` – Custom error throw panna.',
+                            '`finally` – Success or failure rendu situation-layum cleanup execute panna.',
+                            'Global error handlers – Process-level unexpected errors observe panna.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Error handling in Node.js is the process of identifying and managing errors in an application.',
+                            'I use try/catch for synchronous and async/await operations, and catch handlers for Promises.',
+                            'In APIs, I return proper error messages and status codes without exposing sensitive internal details. I also log errors for debugging and monitoring.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer1: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Node.js-la Error Handling na application-la varra errors-ah identify panni properly manage pannuradhu.',
+                            'Synchronous and async/await operations-ku try/catch, Promise-ku .catch() use pannuvom.',
+                            'API-la proper error message and status code return pannuvom. Internal sensitive details client-ku expose panna maatom. Debugging-kaga errors log pannuvom.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        thanglishExplanation: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Oru online shopping example eduthuppom. Nee payment pannumbodhu:',
+                    },
+                    {
+                        type: 'sub-items',
+                        items: [
+                            'Payment success aana order confirm aagum.',
+                            'Payment fail aana appropriate error message show aaganum.',
+                            'Server error aana user-ku technical database details show panna koodadhu.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Same madhiri Node.js backend-la error vandha adhai catch panni, correct response return pannanum.',
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Important: Error handling na error-ah hide pannuradhu illa. Error-ah identify panni, safe-ah handle pannuradhu.',
+                    },
+                ],
+            },
+        ],
+        simpleExample: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Example 1 – Synchronous Error',
+                    },
+                    {
+                        type: 'code',
+                        text: `try {
+        const result = 10 / 0;
+
+        if (!Number.isFinite(result)) {
+            throw new Error("Invalid calculation");
+        }
+
+        console.log(result);
+        } catch (error) {
+        console.log("Error:", error.message);
+        } finally {
+        console.log("Execution completed");
+        }`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Output:',
+                    },
+                    {
+                        type: 'code',
+                        text: `Error: Invalid calculation
+        Execution completed`,
+                    },
+                ],
+            },
+            {
+                label: '2',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Example 2 – Async/Await Error',
+                    },
+                    {
+                        type: 'code',
+                        text: `async function getUser() {
+        try {
+            const user = await Promise.reject(
+            new Error("User not found")
+            );
+
+            console.log(user);
+        } catch (error) {
+            console.log("Error:", error.message);
+        }
+        }
+
+        getUser();`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Output:',
+                    },
+                    {
+                        type: 'code',
+                        text: `Error: User not found`,
+                    },
+                ],
+            },
+            {
+                label: '3',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Example 3 – Promise Error',
+                    },
+                    {
+                        type: 'code',
+                        text: `Promise.reject(new Error("API failed"))
+        .then((result) => {
+            console.log(result);
+        })
+        .catch((error) => {
+            console.log(error.message);
+        });`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Output:',
+                    },
+                    {
+                        type: 'code',
+                        text: `API failed`,
+                    },
+                ],
+            },
+        ],
+        realProjectExample: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Nammoda GraphQL Todo App-la Prisma database operation fail aana eppadi handle pannalam nu paarpom:',
+                    },
+                    {
+                        type: 'code',
+                        text: `const resolvers = {
+        Query: {
+            todos: async () => {
+            try {
+                return await prisma.todo.findMany();
+            } catch (error) {
+                console.error("Failed to fetch todos:", error);
+
+                throw new Error("Unable to fetch todos");
+            }
+            },
+        },
+        };`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Execution flow:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Frontend todos query send pannum.',
+                            'GraphQL resolver execute aagum.',
+                            'Prisma database query perform pannum.',
+                            'Database operation fail aana `catch` block execute aagum.',
+                            'Server-side error log pannuvom.',
+                            'Safe error message GraphQL response-la return pannuvom.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Prisma error codes mapping (production-level error handling):',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            '`P2025` – Record not found',
+                            '`P2002` – Unique constraint conflict',
+                            '`P2003` – Foreign key constraint failure',
+                        ],
                     },
                 ],
             },
