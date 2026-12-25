@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { BookOpenText, Boxes, ChevronDown, ChevronLeft, ChevronRight, Cpu, Zap, type LucideIcon } from 'lucide-react';
+import { useMemo, useState } from 'react';
 
 import { SearchBar } from '@/components/SearchBar';
 import { TopicIcon } from '@/components/topic-icon';
@@ -14,11 +15,27 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { getTopicSections } from '@/lib/data';
 import { cn } from '@/lib/utils';
 
+const SUBTOPIC_ICON_MAP: Record<string, LucideIcon> = {
+    BookOpenText,
+    Cpu,
+    Zap,
+    Boxes,
+};
+
 const SidebarNav = ({ onNavigate }: { onNavigate?: () => void }) => {
     const pathname = usePathname();
+    const searchParams = useSearchParams();
     const { collapsed } = useSidebar();
     const { enrichTopic } = useProgress();
-    const sections = getTopicSections();
+    const sections = useMemo(() => getTopicSections(), []);
+    const [expandedTopics, setExpandedTopics] = useState<Record<string, boolean>>({});
+
+    const toggleTopic = (topicId: string) => {
+        setExpandedTopics((current) => ({
+            ...current,
+            [topicId]: !current[topicId],
+        }));
+    };
 
     return (
         <nav aria-label="Topics" className="flex min-h-0 flex-1 flex-col">
@@ -36,54 +53,123 @@ const SidebarNav = ({ onNavigate }: { onNavigate?: () => void }) => {
                                     const topic = enrichTopic(topicBase);
                                     const href = `/${topic.id}`;
                                     const active = pathname === href || pathname.startsWith(`${href}/`);
+                                    const hasSubtopics = !collapsed && Boolean(topic.subtopics?.length);
+                                    const hasDirectQuestions =
+                                        !topicBase.subtopics?.length && topicBase.questionCount > 0;
+                                    const shouldAutoExpand = active && hasSubtopics && !hasDirectQuestions;
+                                    const expanded = expandedTopics[topic.id] ?? shouldAutoExpand;
+                                    const requestedSubtopic = searchParams.get('subtopic');
+                                    const activeSubtopic =
+                                        requestedSubtopic ||
+                                        (active && hasSubtopics && !hasDirectQuestions
+                                            ? topic.subtopics?.[0]?.id
+                                            : undefined);
+                                    const mainHref =
+                                        hasSubtopics && !hasDirectQuestions
+                                            ? `${href}?subtopic=${topic.subtopics?.[0]?.id}`
+                                            : href;
 
                                     return (
                                         <li key={topic.id}>
-                                            <Link
-                                                href={href}
-                                                title={
-                                                    collapsed
-                                                        ? `${topic.name} ${topic.completedCount}/${topic.questionCount}`
-                                                        : undefined
-                                                }
-                                                aria-current={active ? 'page' : undefined}
-                                                onClick={onNavigate}
-                                                className={cn(
-                                                    'group flex items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-[15px] transition-all duration-200',
-                                                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                                                    active
-                                                        ? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground shadow-sm'
-                                                        : 'text-sidebar-foreground/85 hover:bg-muted/70 hover:text-foreground',
-                                                    collapsed && 'justify-center px-0',
-                                                    active &&
-                                                        !collapsed &&
-                                                        'relative before:absolute before:top-1/2 before:left-0 before:h-5 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-primary',
-                                                )}
-                                            >
-                                                <TopicIcon
-                                                    name={topic.icon}
+                                            <div className="flex items-center">
+                                                <Link
+                                                    href={mainHref}
+                                                    title={
+                                                        collapsed
+                                                            ? `${topic.name} ${topic.completedCount}/${topic.questionCount}`
+                                                            : undefined
+                                                    }
+                                                    aria-current={active ? 'page' : undefined}
+                                                    onClick={onNavigate}
                                                     className={cn(
-                                                        'size-[18px] shrink-0 transition-colors',
+                                                        'group flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-[15px] transition-all duration-200',
+                                                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                                                         active
-                                                            ? 'text-primary'
-                                                            : 'text-muted-foreground group-hover:text-foreground',
+                                                            ? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground shadow-sm'
+                                                            : 'text-sidebar-foreground/85 hover:bg-muted/70 hover:text-foreground',
+                                                        collapsed && 'justify-center px-0',
+                                                        active &&
+                                                            !collapsed &&
+                                                            'relative before:absolute before:top-1/2 before:left-0 before:h-5 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-primary',
                                                     )}
-                                                />
-                                                {!collapsed && (
-                                                    <span className="min-w-0 flex-1 truncate leading-snug">
-                                                        {topic.name}
-                                                        <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
-                                                            {topic.completedCount}/{topic.questionCount}
+                                                >
+                                                    <TopicIcon
+                                                        name={topic.icon}
+                                                        className={cn(
+                                                            'size-[18px] shrink-0 transition-colors',
+                                                            active
+                                                                ? 'text-primary'
+                                                                : 'text-muted-foreground group-hover:text-foreground',
+                                                        )}
+                                                    />
+                                                    {!collapsed && (
+                                                        <span className="min-w-0 flex-1 truncate leading-snug">
+                                                            {topic.name}
+                                                            <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
+                                                                {topic.completedCount}/{topic.questionCount}
+                                                            </span>
                                                         </span>
-                                                    </span>
+                                                    )}
+                                                    {collapsed && (
+                                                        <span className="sr-only">
+                                                            {topic.name}, {topic.completedCount} of{' '}
+                                                            {topic.questionCount} completed
+                                                        </span>
+                                                    )}
+                                                </Link>
+                                                {hasSubtopics && (
+                                                    <button
+                                                        type="button"
+                                                        aria-label={`${expanded ? 'Collapse' : 'Expand'} ${topic.name} subtopics`}
+                                                        aria-expanded={expanded}
+                                                        onClick={() => toggleTopic(topic.id)}
+                                                        className="ml-1 rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+                                                    >
+                                                        <ChevronDown
+                                                            className={cn(
+                                                                'size-4 transition-transform',
+                                                                expanded && 'rotate-180',
+                                                            )}
+                                                        />
+                                                    </button>
                                                 )}
-                                                {collapsed && (
-                                                    <span className="sr-only">
-                                                        {topic.name}, {topic.completedCount} of {topic.questionCount}{' '}
-                                                        completed
-                                                    </span>
-                                                )}
-                                            </Link>
+                                            </div>
+                                            {hasSubtopics && expanded && (
+                                                <ul className="mt-0.5 ml-[19px] flex flex-col gap-0.5 border-l border-border/70 pl-3">
+                                                    {topic.subtopics?.map((subtopic) => {
+                                                        const SubtopicIcon =
+                                                            SUBTOPIC_ICON_MAP[subtopic.icon] ?? BookOpenText;
+
+                                                        return (
+                                                            <li key={subtopic.id}>
+                                                                <Link
+                                                                    href={`/${topic.id}?subtopic=${subtopic.id}`}
+                                                                    onClick={onNavigate}
+                                                                    aria-current={
+                                                                        activeSubtopic === subtopic.id
+                                                                            ? 'page'
+                                                                            : undefined
+                                                                    }
+                                                                    className={cn(
+                                                                        'flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm leading-snug transition-colors',
+                                                                        activeSubtopic === subtopic.id
+                                                                            ? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground'
+                                                                            : 'text-sidebar-foreground/75 hover:bg-muted/70 hover:text-foreground',
+                                                                    )}
+                                                                >
+                                                                    <SubtopicIcon
+                                                                        className="size-4 shrink-0 text-muted-foreground"
+                                                                        aria-hidden="true"
+                                                                    />
+                                                                    <span className="min-w-0 flex-1">
+                                                                        {subtopic.name}
+                                                                    </span>
+                                                                </Link>
+                                                            </li>
+                                                        );
+                                                    })}
+                                                </ul>
+                                            )}
                                         </li>
                                     );
                                 })}

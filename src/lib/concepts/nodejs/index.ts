@@ -1,4 +1,5 @@
 import type { IQuestion } from '@/types';
-import { nodeFundamentalConcept } from './fundamentals';
+import { nodejsFundamentalConcept } from './fundamentals';
+import { nodejsCoreModuleConcept } from './core-module';
 
-export const nodejsConcept: IQuestion[] = [...nodeFundamentalConcept];
+export const nodejsConcept: IQuestion[] = [...nodejsFundamentalConcept, ...nodejsCoreModuleConcept];

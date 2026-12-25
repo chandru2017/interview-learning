@@ -262,11 +262,18 @@ export const TOPICS: ITopic[] = [
     },
     {
         id: 'nodejs',
-        name: 'Node Js',
+        name: 'Node.js',
         section: 'CONCEPT',
         icon: 'Info',
         questionCount: 0,
         completedCount: 0,
+        subtopics: [
+            { id: 'introduction', name: 'Node.js Introduction', icon: 'BookOpenText' },
+            { id: 'internals', name: 'Node.js Internals', icon: 'Cpu' },
+            { id: 'async-programming', name: 'Asynchronous programming', icon: 'Zap' },
+            { id: 'core-modules', name: 'Node.js Core Modules', icon: 'Boxes' },
+            { id: 'streams-buffers', name: 'Streams and Buffers', icon: 'Waves' },
+        ],
     },
     {
         id: 'vite',
@@ -355,6 +362,13 @@ export const getTopicSections = (): ITopicSectionGroup[] => {
     return SECTION_ORDER.map((section) => ({
         section,
         topics: TOPICS.filter((topic) => topic.section === section).map((topic) => {
+            if (topic.subtopics?.length) {
+                return {
+                    ...topic,
+                    questionCount: 0,
+                    completedCount: 0,
+                };
+            }
             const questions = getQuestionsByTopic(topic.id);
             return {
                 ...topic,
@@ -367,6 +381,13 @@ export const getTopicSections = (): ITopicSectionGroup[] => {
 
 export const getTopicsWithCounts = (): ITopic[] => {
     return TOPICS.map((topic) => {
+        if (topic.subtopics?.length) {
+            return {
+                ...topic,
+                questionCount: 0,
+                completedCount: 0,
+            };
+        }
         const questions = getQuestionsByTopic(topic.id);
         return {
             ...topic,

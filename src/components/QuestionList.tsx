@@ -27,11 +27,45 @@ const PRIORITY_CLASS: Record<QuestionPriority, string> = {
 
 interface IQuestionListProps {
     topic: ITopic;
+    subtopicId?: string;
 }
 
-export const QuestionList = ({ topic }: IQuestionListProps) => {
+const NODE_SUBTOPIC_RANGES: Record<string, [number, number] | null> = {
+    introduction: [1, 5],
+    internals: [6, 11],
+    'async-programming': [12, 16],
+    'core-modules': [17, 21],
+    'streams-buffers': [22, 26],
+};
+
+const getNodeQuestionNumber = (questionId: string): number | undefined => {
+    const match = /^node-js-(\d+)$/.exec(questionId);
+    return match ? Number(match[1]) : undefined;
+};
+
+export const QuestionList = ({ topic, subtopicId }: IQuestionListProps) => {
     const { getQuestion, resetTopicProgress } = useProgress();
-    const questions = getTopicQuestionsInDisplayOrder(topic.id).map(getQuestion);
+    let topicQuestions = getTopicQuestionsInDisplayOrder(topic.id);
+
+    if (topic.id === 'nodejs') {
+        const range = subtopicId ? NODE_SUBTOPIC_RANGES[subtopicId] : undefined;
+
+        if (!subtopicId || !(subtopicId in NODE_SUBTOPIC_RANGES)) {
+            topicQuestions = [];
+        } else if (range === null) {
+            topicQuestions = [];
+        } else if (range) {
+            topicQuestions = topicQuestions.filter((question) => {
+                const number = getNodeQuestionNumber(question.id);
+                return number !== undefined && number >= range[0] && number <= range[1];
+            });
+        }
+    }
+
+    const questions = topicQuestions.map(getQuestion);
+    const selectedSubtopic = topic.subtopics?.find((subtopic) => subtopic.id === subtopicId);
+    const listTitle = topic.id === 'nodejs' && selectedSubtopic ? selectedSubtopic.name : topic.name;
+    const noNodeSubtopicSelected = topic.id === 'nodejs' && !subtopicId;
 
     const progress = {
         total: questions.length,
@@ -56,7 +90,7 @@ export const QuestionList = ({ topic }: IQuestionListProps) => {
             <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
                     <h1 className="text-[1.75rem] leading-snug font-semibold tracking-tight text-foreground sm:text-3xl">
-                        {topic.name} Questions
+                        {listTitle} Questions
                     </h1>
                     <p className="mt-2.5 text-[15px] text-muted-foreground">
                         {progress.total} Questions · {progress.completed} Completed · {progress.remaining} Remaining
@@ -160,9 +194,13 @@ export const QuestionList = ({ topic }: IQuestionListProps) => {
                                 ></path>
                             </svg>
                         </div>
-                        <h2 className="text-2xl font-bold text-primary">No Questions Added Yet</h2>
+                        <h2 className="text-2xl font-bold text-primary">
+                            {noNodeSubtopicSelected ? 'Select a Node.js Subtopic' : 'No Questions Added Yet'}
+                        </h2>
                         <p className="text-muted-foreground text-base">
-                            No questions found for this topic. Please check back later.
+                            {noNodeSubtopicSelected
+                                ? 'Choose one of the Node.js subtopics from the sidebar.'
+                                : 'No questions found for this topic or subtopic.'}
                         </p>
                     </div>
                 )}

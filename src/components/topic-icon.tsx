@@ -15,6 +15,7 @@ import {
     Shield,
     Star,
     Users,
+    Waves,
     Zap,
     ShipWheel,
     type LucideIcon,
@@ -37,6 +38,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
     Users,
     Star,
     ShipWheel,
+    Waves,
 };
 
 export const TopicIcon = ({ name, className }: { name: string; className?: string }) => {

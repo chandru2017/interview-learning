@@ -98,6 +98,13 @@ export interface ITopic {
     icon: string;
     questionCount: number;
     completedCount: number;
+    subtopics?: ITopicSubtopic[];
+}
+
+export interface ITopicSubtopic {
+    id: string;
+    name: string;
+    icon: string;
 }
 
 export interface ITopicSectionGroup {
