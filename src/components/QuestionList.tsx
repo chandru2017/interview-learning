@@ -8,7 +8,7 @@ import { useProgress } from '@/components/providers/progress-provider';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { getTopicQuestionsInDisplayOrder } from '@/lib/data';
+import { getTopicQuestionsInDisplayOrder, NODE_SUBTOPIC_RANGES } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import type { ITopic, QuestionPriority } from '@/types';
 
@@ -29,14 +29,6 @@ interface IQuestionListProps {
     topic: ITopic;
     subtopicId?: string;
 }
-
-const NODE_SUBTOPIC_RANGES: Record<string, [number, number] | null> = {
-    introduction: [1, 5],
-    internals: [6, 11],
-    'async-programming': [12, 16],
-    'core-modules': [17, 21],
-    'streams-buffers': [22, 26],
-};
 
 const getNodeQuestionNumber = (questionId: string): number | undefined => {
     const match = /^node-js-(\d+)$/.exec(questionId);

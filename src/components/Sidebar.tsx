@@ -12,7 +12,7 @@ import { useSidebar } from '@/components/providers/sidebar-provider';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { getTopicSections } from '@/lib/data';
+import { getNodeSubtopicIdForQuestionId, getTopicSections } from '@/lib/data';
 import { cn } from '@/lib/utils';
 
 const SUBTOPIC_ICON_MAP: Record<string, LucideIcon> = {
@@ -59,10 +59,17 @@ const SidebarNav = ({ onNavigate }: { onNavigate?: () => void }) => {
                                     const shouldAutoExpand = active && hasSubtopics && !hasDirectQuestions;
                                     const expanded = expandedTopics[topic.id] ?? shouldAutoExpand;
                                     const requestedSubtopic = searchParams.get('subtopic');
+                                    const questionId = active
+                                        ? pathname.slice(href.length).replace(/^\/+/, '').split('/')[0]
+                                        : undefined;
+                                    const isQuestionPage = Boolean(questionId);
+                                    const inferredSubtopic = getNodeSubtopicIdForQuestionId(questionId ?? '');
                                     const activeSubtopic =
                                         requestedSubtopic ||
                                         (active && hasSubtopics && !hasDirectQuestions
-                                            ? topic.subtopics?.[0]?.id
+                                            ? isQuestionPage
+                                                ? inferredSubtopic
+                                                : topic.subtopics?.[0]?.id
                                             : undefined);
                                     const mainHref =
                                         hasSubtopics && !hasDirectQuestions

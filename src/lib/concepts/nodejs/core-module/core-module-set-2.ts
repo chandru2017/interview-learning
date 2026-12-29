@@ -828,10 +828,10 @@ export const nodeCoreModuleConceptSet2: IQuestion[] = [
                 blocks: [
                     {
                         type: 'paragraph',
-                        text: 'Duplex Stream use panradhoda reasons:',
+                        text: '**Duplex Stream use panradhoda reasons:**',
                     },
                     {
-                        type: 'bullets',
+                        type: 'sub-items',
                         items: [
                             'Two-way communication handle panna.',
                             'Same connection-la data send and receive panna.',
@@ -840,10 +840,10 @@ export const nodeCoreModuleConceptSet2: IQuestion[] = [
                     },
                     {
                         type: 'paragraph',
-                        text: 'Transform Stream use panradhoda reasons:',
+                        text: '**Transform Stream use panradhoda reasons:**',
                     },
                     {
-                        type: 'bullets',
+                        type: 'sub-items',
                         items: [
                             'Data processing and compression panna.',
                             'Data encryption and decryption panna.',

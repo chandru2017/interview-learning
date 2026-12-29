@@ -21,7 +21,7 @@ export const InlineMarkup = ({ text }: { text: string }) => {
                     return (
                         <code
                             key={index}
-                            className="rounded-md px-1.5 py-0.5 font-mono text-[0.92em] font-medium text-green-700"
+                            className="rounded-md px-1.5 py-0.5 font-mono text-[13px] font-medium text-green-700"
                         >
                             {token.value}
                         </code>

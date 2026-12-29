@@ -5,6 +5,27 @@ import { CONCEPT } from '@/lib/concepts';
 
 export { QUESTIONS, CONCEPT };
 
+export const NODE_SUBTOPIC_RANGES: Record<string, [number, number] | null> = {
+    introduction: [1, 5],
+    internals: [6, 11],
+    'async-programming': [12, 16],
+    'core-modules': [17, 21],
+    'streams-buffers': [22, 27],
+    'module-project-setup': [28, 35],
+};
+
+export const getNodeSubtopicIdForQuestionId = (questionId: string): string | undefined => {
+    const match = /^node-js-(\d+)$/.exec(questionId);
+    if (!match) {
+        return undefined;
+    }
+
+    const questionNumber = Number(match[1]);
+    return Object.entries(NODE_SUBTOPIC_RANGES).find(([, range]) => {
+        return range !== null && questionNumber >= range[0] && questionNumber <= range[1];
+    })?.[0];
+};
+
 const PRIORITY_ORDER: Record<QuestionPriority, number> = {
     'very high': -1,
     high: 0,
@@ -273,6 +294,7 @@ export const TOPICS: ITopic[] = [
             { id: 'async-programming', name: 'Asynchronous programming', icon: 'Zap' },
             { id: 'core-modules', name: 'Node.js Core Modules', icon: 'Boxes' },
             { id: 'streams-buffers', name: 'Streams and Buffers', icon: 'Waves' },
+            { id: 'module-project-setup', name: 'Modules and Project Setup', icon: 'Waves' },
         ],
     },
     {

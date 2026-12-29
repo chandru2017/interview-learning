@@ -370,7 +370,7 @@ export const nodeCoreModuleConceptSet1: IQuestion[] = [
                         type: 'bullets',
                         items: [
                             'Path Module is a built-in Node.js module used to handle file and directory paths.',
-                            'It provides methods like join, resolve, basename, dirname, and extname.',
+                            'It provides methods like `join, resolve, basename, dirname, and extname`.',
                             'It also helps us handle paths across different operating systems.',
                         ],
                     },
