@@ -11,7 +11,8 @@ export const NODE_SUBTOPIC_RANGES: Record<string, [number, number] | null> = {
     'async-programming': [12, 16],
     'core-modules': [17, 21],
     'streams-buffers': [22, 27],
-    'module-project-setup': [28, 35],
+    'module-project-setup': [28, 34],
+    'express-js': [35, 45],
 };
 
 export const getNodeSubtopicIdForQuestionId = (questionId: string): string | undefined => {
@@ -295,6 +296,7 @@ export const TOPICS: ITopic[] = [
             { id: 'core-modules', name: 'Node.js Core Modules', icon: 'Boxes' },
             { id: 'streams-buffers', name: 'Streams and Buffers', icon: 'Waves' },
             { id: 'module-project-setup', name: 'Modules and Project Setup', icon: 'Waves' },
+            { id: 'express-js', name: 'Express.js', icon: 'Waves' },
         ],
     },
     {
