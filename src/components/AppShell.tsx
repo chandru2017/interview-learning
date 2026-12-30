@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 
 import { Header } from '@/components/Header';
 import { SearchBar } from '@/components/SearchBar';
@@ -28,7 +28,9 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
                             <SearchBar />
                         </div>
                         <div className="flex min-h-0 flex-1">
-                            <Sidebar />
+                            <Suspense fallback={null}>
+                                <Sidebar />
+                            </Suspense>
                             <main
                                 id="main-content"
                                 className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8"

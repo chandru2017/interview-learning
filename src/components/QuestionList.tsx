@@ -58,6 +58,9 @@ export const QuestionList = ({ topic, subtopicId }: IQuestionListProps) => {
     const selectedSubtopic = topic.subtopics?.find((subtopic) => subtopic.id === subtopicId);
     const listTitle = topic.id === 'nodejs' && selectedSubtopic ? selectedSubtopic.name : topic.name;
     const noNodeSubtopicSelected = topic.id === 'nodejs' && !subtopicId;
+    const breadcrumbItems = selectedSubtopic
+        ? [{ label: topic.name, href: `/${topic.id}` }, { label: selectedSubtopic.name }]
+        : [{ label: topic.name }];
 
     const progress = {
         total: questions.length,
@@ -77,7 +80,7 @@ export const QuestionList = ({ topic, subtopicId }: IQuestionListProps) => {
 
     return (
         <div className="mx-auto w-full max-w-4xl">
-            <Breadcrumb items={[{ label: topic.name }]} />
+            <Breadcrumb items={breadcrumbItems} />
 
             <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">

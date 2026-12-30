@@ -10,7 +10,7 @@ import { useProgress } from '@/components/providers/progress-provider';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { getAdjacentQuestionIds, getTopicQuestionsInDisplayOrder } from '@/lib/data';
+import { getAdjacentQuestionIds, getNodeSubtopicIdForQuestionId, getTopicQuestionsInDisplayOrder } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import type { IQuestion, ITopic, QuestionPriority } from '@/types';
 
@@ -118,6 +118,14 @@ export const QuestionDetail = ({ topic, question: baseQuestion }: IQuestionDetai
     const totalQuestions = topicQuestions.length;
     const remainingQuestions = totalQuestions - currentPosition;
     const completedQuestions = topicQuestions.filter((q) => getQuestion(q).status === 'completed').length;
+    const subtopicId = getNodeSubtopicIdForQuestionId(question.id);
+    const selectedSubtopic = topic.subtopics?.find((subtopic) => subtopic.id === subtopicId);
+    const breadcrumbItems = selectedSubtopic
+        ? [
+              { label: topic.name, href: `/${topic.id}` },
+              { label: selectedSubtopic.name, href: `/${topic.id}?subtopic=${selectedSubtopic.id}` },
+          ]
+        : [{ label: topic.name, href: `/${topic.id}` }];
 
     if (question.id !== sectionQuestionId) {
         setSectionQuestionId(question.id);
@@ -147,7 +155,7 @@ export const QuestionDetail = ({ topic, question: baseQuestion }: IQuestionDetai
 
     return (
         <div className="mx-auto w-full max-w-4xl">
-            <Breadcrumb items={[{ label: topic.name, href: `/${topic.id}` }, { label: question.title }]} />
+            <Breadcrumb items={breadcrumbItems} />
             <div className="mb-5">
                 <Button variant="ghost" size="sm" asChild className="-ml-2 text-[15px]">
                     <Link href={`/${topic.id}`}>
