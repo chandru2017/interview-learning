@@ -1251,4 +1251,305 @@ export const expressJSConceptSet1: IQuestion[] = [
             },
         ],
     }),
+    createQuestion({
+        id: 'node-js-39',
+        topicId: 'nodejs',
+        title: 'Request and Response (req and res)',
+        difficulty: 'Intermediate',
+        status: 'in-progress',
+        what: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Express.js-la **Request and Response** na frontend and backend communicate panradhukku use aagura two important objects.',
+                            '**Request (req)**: Client backend-ku send panra information.',
+                            '**Response (res)**: Backend client-ku return panra information.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        why: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Request and Response use panradhoda main reasons:',
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Client-lendhu data receive panna.',
+                            'URL parameters access panna.',
+                            'Query parameters access panna.',
+                            'Request body-la irukkura data access panna.',
+                            'HTTP status codes send panna.',
+                            'JSON or text response return panna.',
+                            'Error messages frontend-ku send panna.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        how: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**How – Eppadi work aaguthu?**',
+                    },
+                    {
+                        type: 'code',
+                        text: `React Frontend
+        │
+        ├── Sends API Request (URL, Headers, Params, Body)
+        ▼
+        Express Route Handler  ──▶  req (receives client info)
+        │                             │
+        │                             ▼
+        │                      Processes request
+        │                             │
+        ▼                             ▼
+        res (status, JSON, error)  ──▶  React Frontend (Receives API Response)`,
+                    },
+                ],
+            },
+        ],
+        interviewAnswer: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'In Express.js, `req` and `res` are request and response objects.',
+                            'The `req` object contains information sent by the client, and the `res` object is used to send a response back to the client.',
+                            'We use them to handle API requests and return data or status codes.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        interviewAnswer1: [
+            {
+                label: '',
+                blocks: [
+                    {
+                        type: 'bullets',
+                        items: [
+                            'Express.js-la `req` and `res` rendu important objects.',
+                            '`req` use panni frontend-lendhu varra data access pannuvom.',
+                            '`res` use panni frontend-ku response, JSON data and status codes send pannuvom.',
+                        ],
+                    },
+                ],
+            },
+        ],
+        thanglishExplanation: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Ippo `req` and `res`-la important properties, methods, and status codes paakalam:',
+                    },
+                    {
+                        type: 'table',
+                        content: {
+                            title: 'Request Object (req)',
+                            toolA: 'Property',
+                            toolB: 'Purpose',
+                            comparison: [
+                                {
+                                    toolA: 'req.params',
+                                    toolB: 'URL route parameters',
+                                },
+                                {
+                                    toolA: 'req.query',
+                                    toolB: 'Query string values',
+                                },
+                                {
+                                    toolA: 'req.body',
+                                    toolB: 'Request body data',
+                                },
+                                {
+                                    toolA: 'req.headers',
+                                    toolB: 'Request headers',
+                                },
+                                {
+                                    toolA: 'req.method',
+                                    toolB: 'HTTP method',
+                                },
+                                {
+                                    toolA: 'req.url',
+                                    toolB: 'Requested URL',
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        type: 'table',
+                        content: {
+                            title: 'Response Object (res)',
+                            toolA: 'Method',
+                            toolB: 'Purpose',
+                            comparison: [
+                                {
+                                    toolA: 'res.send()',
+                                    toolB: 'Text or other response send panna',
+                                },
+                                {
+                                    toolA: 'res.json()',
+                                    toolB: 'JSON response send panna',
+                                },
+                                {
+                                    toolA: 'res.status()',
+                                    toolB: 'HTTP status code set panna',
+                                },
+                                {
+                                    toolA: 'res.end()',
+                                    toolB: 'Response finish panna',
+                                },
+                                {
+                                    toolA: 'res.set()',
+                                    toolB: 'Response headers set panna',
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        type: 'table',
+                        content: {
+                            title: 'Important HTTP Status Codes',
+                            toolA: 'Status',
+                            toolB: 'Meaning',
+                            comparison: [
+                                { toolA: '200', toolB: 'OK' },
+                                { toolA: '201', toolB: 'Created' },
+                                { toolA: '204', toolB: 'No Content' },
+                                { toolA: '400', toolB: 'Bad Request' },
+                                { toolA: '401', toolB: 'Unauthorized' },
+                                { toolA: '403', toolB: 'Forbidden' },
+                                { toolA: '404', toolB: 'Not Found' },
+                                { toolA: '500', toolB: 'Internal Server Error' },
+                            ],
+                        },
+                    },
+                ],
+            },
+        ],
+        simpleExample: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: '**Example 1: Using req and res**',
+                    },
+                    {
+                        type: 'code',
+                        text: `import express from "express";
+
+        const app = express();
+
+        app.get("/users", (req, res) => {
+        console.log(req.method); // GET
+        console.log(req.url);    // /users
+
+        res.send("Users fetched successfully");
+        });
+
+        app.listen(3000);`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**Example 2: Returning JSON response**',
+                    },
+                    {
+                        type: 'code',
+                        text: `app.get("/api/users", (req, res) => {
+        const users = [
+            { id: 1, name: "Arun" },
+            { id: 2, name: "Kumar" },
+        ];
+
+        res.status(200).json({
+            success: true,
+            data: users,
+        });
+        });`,
+                    },
+                    {
+                        type: 'paragraph',
+                        text: '**Example 3: Handling error response (404)**',
+                    },
+                    {
+                        type: 'code',
+                        text: `app.get("/api/user", (req, res) => {
+        const user = null;
+
+        if (!user) {
+            return res.status(404).json({
+            success: false,
+            message: "User not found",
+            });
+        }
+
+        res.json(user);
+        });`,
+                    },
+                ],
+            },
+        ],
+        realProjectExample: [
+            {
+                label: '1',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Todo application-la React frontend + Express + Prisma fetch flow:',
+                    },
+                    {
+                        type: 'code',
+                        text: `// Frontend – React
+        const response = await fetch("/api/todos");
+        const result = await response.json();
+        console.log(result.data);
+
+        // Backend – Express
+        app.get("/api/todos", async (req, res) => {
+        try {
+            const todos = await prisma.todo.findMany();
+
+            return res.status(200).json({
+            success: true,
+            data: todos,
+            });
+        } catch (error) {
+            return res.status(500).json({
+            success: false,
+            message: "Failed to fetch todos",
+            });
+        }
+        });`,
+                    },
+                    {
+                        type: 'bullets',
+                        items: [
+                            'React frontend GET request send pannum.',
+                            'Express backend request receive pannum.',
+                            'Prisma database-lendhu todos fetch pannum.',
+                            '`res.status(200).json()` use panni data return pannum.',
+                            'React response receive panni UI-la display pannum.',
+                        ],
+                    },
+                ],
+            },
+        ],
+    }),
 ];

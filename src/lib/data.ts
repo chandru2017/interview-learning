@@ -12,7 +12,7 @@ export const NODE_SUBTOPIC_RANGES: Record<string, [number, number] | null> = {
     'core-modules': [17, 21],
     'streams-buffers': [22, 27],
     'module-project-setup': [28, 34],
-    'express-js': [35, 45],
+    'express-js': [35, 48],
 };
 
 export const getNodeSubtopicIdForQuestionId = (questionId: string): string | undefined => {
